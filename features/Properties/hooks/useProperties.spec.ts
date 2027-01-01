@@ -1,5 +1,5 @@
 import sinon from 'sinon';
-import { renderHook } from '@testing-library/react-hooks';
+import { renderHook } from '@testing-library/react';
 import useProperties from './useProperties';
 import propertiesApi from '../../../common/services/firestore/properties';
 import {
@@ -68,7 +68,7 @@ describe('Unit | Features | Properties | Hooks | Use Properties', () => {
     const expected = userUtils.getProperties(propertyMember.properties); // eslint-disable-line
     const queryRecords = sinon
       .stub(propertiesApi, 'queryRecords')
-      .callThrough();
+      .returns(emptyCollectionResult);
     renderHook(() => useProperties({}, propertyMember));
 
     const result = queryRecords.firstCall || { args: [] };
@@ -94,7 +94,9 @@ describe('Unit | Features | Properties | Hooks | Use Properties', () => {
       'property-10': true,
       'property-11': true
     };
-    const findAll = sinon.stub(propertiesApi, 'queryRecords').callThrough();
+    const findAll = sinon
+      .stub(propertiesApi, 'queryRecords')
+      .returns(emptyCollectionResult);
     const sendErrorReport = sinon
       .stub(errorReports, 'send')
       .callsFake(() => true);

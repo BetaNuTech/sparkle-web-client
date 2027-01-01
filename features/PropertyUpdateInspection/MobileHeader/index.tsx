@@ -48,11 +48,12 @@ const InspectionMobileHeader: FunctionComponent<Props> = ({
   // Mobile Header actions buttons
   const mobileHeaderLeft = (headStyle) => (
     <>
-      <Link href={`/properties/${property.id}/`}>
-        <a className={headStyle.header__back}>
-          <ChevronIcon />
-          Property
-        </a>
+      <Link
+        href={`/properties/${property.id}/`}
+        className={headStyle.header__back}
+      >
+        <ChevronIcon />
+        Property
       </Link>
     </>
   );
@@ -119,8 +120,8 @@ const InspectionMobileHeader: FunctionComponent<Props> = ({
       />
       <div className={styles.header}>
         <div className={styles.header__breadcrumb}>
-          <Link href={propertyLink}>
-            <a className={styles.header__propertyName}>{`${property.name}`}</a>
+          <Link href={propertyLink} className={styles.header__propertyName}>
+            {`${property.name}`}
           </Link>
           <span className={styles.header__breadcrumb}>
             &nbsp;&nbsp;/&nbsp;&nbsp;Inspection

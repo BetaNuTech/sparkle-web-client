@@ -3,6 +3,7 @@ import getConfig from 'next/config';
 import { useRouter } from 'next/router';
 import auth, { REFUSAL_NOT_SET_UP } from '../../../common/services/auth';
 import winLocation from '../../../common/utils/winLocation';
+import getRequestedHref from '../../../common/utils/requestedHref';
 import ErrorBadRequest from '../../../common/models/errors/badRequest';
 import ErrorForbidden from '../../../common/models/errors/forbidden';
 
@@ -55,12 +56,9 @@ export default function useLogin(sendNotification: UserNotifications): Result {
   const router = useRouter();
 
   const onLoginSuccess = () => {
-    // Get request url
-    const request = router?.query?.request || '';
-    const previousHref = typeof request === 'string' ? request : request[0];
-    const href = previousHref
-      ? decodeURIComponent(previousHref)
-      : `${window.location.origin}${basePath}/properties`;
+    const href =
+      getRequestedHref(router) ||
+      `${window.location.origin}${basePath}/properties`;
 
     // Forcing a page reload page allows
     // us to use reactFire auth utilites

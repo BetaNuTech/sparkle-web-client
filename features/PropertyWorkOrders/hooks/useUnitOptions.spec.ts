@@ -1,4 +1,4 @@
-import { renderHook } from '@testing-library/react-hooks';
+import { renderHook, waitFor } from '@testing-library/react';
 import sinon from 'sinon';
 import yardiApi from '../../../common/services/api/yardi';
 import errorReports from '../../../common/services/api/errorReports';
@@ -15,9 +15,9 @@ describe('Unit | Features | Property Work Orders | Hooks | Use Unit Options', ()
       occupants: []
     });
 
-    const { result, waitFor } = renderHook(() => useUnitOptions('property-1'));
+    const { result } = renderHook(() => useUnitOptions('property-1'));
     expect(result.current.status).toEqual('loading');
-    await waitFor(() => result.current.status === 'success');
+    await waitFor(() => expect(result.current.status === 'success').toBe(true));
 
     expect(result.current.data).toEqual([
       {
@@ -34,8 +34,8 @@ describe('Unit | Features | Property Work Orders | Hooks | Use Unit Options', ()
       .rejects(new ErrorProxyForbidden('yardi not authenticated'));
     const report = sinon.stub(errorReports, 'send').resolves();
 
-    const { result, waitFor } = renderHook(() => useUnitOptions('property-1'));
-    await waitFor(() => result.current.status === 'error');
+    const { result } = renderHook(() => useUnitOptions('property-1'));
+    await waitFor(() => expect(result.current.status === 'error').toBe(true));
 
     expect(result.current.data).toEqual([]);
     expect(report.called).toEqual(false);
@@ -45,8 +45,8 @@ describe('Unit | Features | Property Work Orders | Hooks | Use Unit Options', ()
     sinon.stub(yardiApi, 'getResidentsRequest').rejects(Error('boom'));
     const report = sinon.stub(errorReports, 'send').resolves();
 
-    const { result, waitFor } = renderHook(() => useUnitOptions('property-1'));
-    await waitFor(() => result.current.status === 'error');
+    const { result } = renderHook(() => useUnitOptions('property-1'));
+    await waitFor(() => expect(result.current.status === 'error').toBe(true));
 
     expect(report.called).toEqual(true);
   });

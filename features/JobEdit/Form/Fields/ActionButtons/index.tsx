@@ -111,17 +111,16 @@ const JobActionButtons: FunctionComponent<Props> = ({
 
       {isMobile && (
         <div className={clsx(styles.button__group, '-mt-lg', '-mr-none')}>
-          <Link href={jobLink}>
-            <a
-              className={clsx(
-                styles.button__cancel,
-                styles.button__fullwidth,
-                '-ta-center'
-              )}
-              data-testid="mobile-form-cancel"
-            >
-              Cancel
-            </a>
+          <Link
+            href={jobLink}
+            className={clsx(
+              styles.button__cancel,
+              styles.button__fullwidth,
+              '-ta-center'
+            )}
+            data-testid="mobile-form-cancel"
+          >
+            Cancel
           </Link>
         </div>
       )}

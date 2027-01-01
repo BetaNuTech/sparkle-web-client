@@ -1,7 +1,6 @@
 import sinon from 'sinon';
 import Router from 'next/router';
-import { act } from '@testing-library/react';
-import { renderHook } from '@testing-library/react-hooks';
+import { act, renderHook } from '@testing-library/react';
 import propertiesApi from '../../../common/services/api/properties';
 import propertyModel from '../../../common/models/property';
 import currentUser from '../../../common/utils/currentUser';
@@ -20,8 +19,8 @@ describe('Unit | Features | Property Edit | Hooks | Use Property Form', () => {
     const spyFunc = sinon.spy(propertiesApi, 'createProperty');
     sinon.stub(Router, 'push').returns();
 
+    const { result } = renderHook(() => usePropertyForm(sendNotification));
     await act(async () => {
-      const { result } = renderHook(() => usePropertyForm(sendNotification));
       result.current.propertyCreate({ name: 'test' } as propertyModel, null);
     });
 
@@ -38,8 +37,8 @@ describe('Unit | Features | Property Edit | Hooks | Use Property Form', () => {
     // Creates spy for ajax method of jQuery lib
     const spyFunc = sinon.spy(propertiesApi, 'updateProperty');
 
+    const { result } = renderHook(() => usePropertyForm(sendNotification));
     await act(async () => {
-      const { result } = renderHook(() => usePropertyForm(sendNotification));
       result.current.propertyUpdate(
         'property-1',
         {

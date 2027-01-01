@@ -1,7 +1,6 @@
 import sinon from 'sinon';
 import Router from 'next/router';
-import { act, waitFor } from '@testing-library/react';
-import { renderHook } from '@testing-library/react-hooks';
+import { act, waitFor, renderHook } from '@testing-library/react';
 import useResidents from './useResidents';
 import yardiApi from '../../../common/services/api/yardi';
 import errorReports from '../../../common/services/api/errorReports';
@@ -9,8 +8,8 @@ import ErrorForbidden from '../../../common/models/errors/forbidden';
 import ErrorServerInternal from '../../../common/models/errors/serverInternal';
 
 const emptyCollectionResult = {
-  status: 'success',
-  data: []
+  residents: [],
+  occupants: []
 };
 
 describe('Unit | Features | Property Residents | hooks | Use Residents', () => {
@@ -62,7 +61,7 @@ describe('Unit | Features | Property Residents | hooks | Use Residents', () => {
     const sendNotification = sinon.spy();
     const getUser = sinon
       .stub(yardiApi, 'getResidentsRequest')
-      .returns(emptyCollectionResult);
+      .resolves(emptyCollectionResult);
     renderHook(() => useResidents(sendNotification, 'test-property'));
 
     const actual = getUser.called;

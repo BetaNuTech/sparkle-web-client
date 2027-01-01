@@ -311,18 +311,15 @@ describe('Integration | features | Templates', () => {
 
     for (let i = 0; i < expected.length; i += 1) {
       const type = expected[i];
-      // eslint-disable-next-line
-      await act(async () => {
-        await wait(100);
-        const addAction = screen.queryByTestId(
-          `template-edit-add-item-${type}`
-        );
-        fireEvent.click(addAction);
-        await wait(100);
-        const templateItems = screen.queryAllByTestId('template-edit-item');
-        const addedItem = templateItems[templateItems.length - 1];
-        actual.push(addedItem.dataset.itemType);
-      });
+      // eslint-disable-next-line no-await-in-loop
+      await wait(100);
+      const addAction = screen.queryByTestId(`template-edit-add-item-${type}`);
+      fireEvent.click(addAction);
+      // eslint-disable-next-line no-await-in-loop
+      await wait(100);
+      const templateItems = screen.queryAllByTestId('template-edit-item');
+      const addedItem = templateItems[templateItems.length - 1];
+      actual.push(addedItem.dataset.itemType);
     }
     expect(actual).toMatchObject(expected);
   });
@@ -352,14 +349,12 @@ describe('Integration | features | Templates', () => {
       })
     );
 
-    await act(async () => {
-      await wait(100);
-      const addAction = screen.queryByTestId('template-edit-section-add');
-      fireEvent.click(addAction);
-      await wait(100);
-      const templateItems = screen.queryAllByTestId('template-edit-item');
-      expect(templateItems).toHaveLength(2);
-    });
+    await wait(100);
+    const addAction = screen.queryByTestId('template-edit-section-add');
+    fireEvent.click(addAction);
+    await wait(100);
+    const templateItems = screen.queryAllByTestId('template-edit-item');
+    expect(templateItems).toHaveLength(2);
   });
 
   it('should change a main input item score', async () => {
@@ -393,19 +388,17 @@ describe('Integration | features | Templates', () => {
       })
     );
 
-    await act(async () => {
-      await wait(200);
-      const cancelIconElement = screen.queryByTestId('control-cancel');
-      fireEvent.mouseDown(cancelIconElement);
-      await wait(200);
-      const selectControl = screen.queryByTestId(
-        'template-edit-item-value-select'
-      );
-      fireEvent.change(selectControl, {
-        target: { value: expected }
-      });
-      await wait(200);
+    await wait(200);
+    const cancelIconElement = screen.queryByTestId('control-cancel');
+    fireEvent.mouseDown(cancelIconElement);
+    await wait(200);
+    const selectControl = screen.queryByTestId(
+      'template-edit-item-value-select'
+    );
+    fireEvent.change(selectControl, {
+      target: { value: expected }
     });
+    await wait(200);
 
     const localTemplateData = await templateUpdates.queryRecord({
       id: templateA.id
@@ -448,18 +441,15 @@ describe('Integration | features | Templates', () => {
     const actual = [];
     // eslint-disable-next-line
     for (const type of INPUT_ITEM_TYPES) {
-      // eslint-disable-next-line
-      await act(async () => {
-        await wait(200);
-        let mainInputTypeEl = screen.queryByTestId(
-          'template-edit-mainInputType'
-        );
+      // eslint-disable-next-line no-await-in-loop
+      await wait(200);
+      let mainInputTypeEl = screen.queryByTestId('template-edit-mainInputType');
 
-        fireEvent.click(mainInputTypeEl);
-        await wait(100);
-        mainInputTypeEl = screen.queryByTestId('template-edit-mainInputType');
-        actual.push(mainInputTypeEl.dataset.mainInputType);
-      });
+      fireEvent.click(mainInputTypeEl);
+      // eslint-disable-next-line no-await-in-loop
+      await wait(100);
+      mainInputTypeEl = screen.queryByTestId('template-edit-mainInputType');
+      actual.push(mainInputTypeEl.dataset.mainInputType);
     }
     expect(actual).toMatchObject(expected);
   });

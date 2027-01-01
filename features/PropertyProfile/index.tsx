@@ -1,8 +1,8 @@
 import { FunctionComponent, useRef, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
-import { useFirestore } from 'reactfire';
 import clsx from 'clsx';
 import Link from 'next/link';
+import { useFirestore } from '../../common/utils/firebaseHooks';
 import features from '../../config/features';
 import LinkFeature from '../../common/LinkFeature';
 import MobileHeader from '../../common/MobileHeader';
@@ -304,8 +304,11 @@ const PropertyProfile: FunctionComponent<Props> = ({
                 className={styles.propertyProfile__createInspectionLink}
                 data-testid="create-inspection-link"
               >
-                <Link href={`/properties/${id}/create-inspection`}>
-                  <a className="-td-underline">Create first inspection</a>
+                <Link
+                  href={`/properties/${id}/create-inspection`}
+                  className="-td-underline"
+                >
+                  Create first inspection
                 </Link>
               </p>
             )

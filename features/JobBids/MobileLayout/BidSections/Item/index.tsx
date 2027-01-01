@@ -32,47 +32,48 @@ const Item: FunctionComponent<ItemProps> = ({
       ref={ref}
     >
       {isVisible ? (
-        <Link href={`/properties/${propertyId}/jobs/${job.id}/bids/${bid.id}`}>
-          <a className={styles.bidList__record__link}>
-            <div>
-              <h3
-                className={styles.bidList__record__title}
-                data-testid="mobile-row-bid-title"
-              >
-                {bid.vendor}
-              </h3>
-              {bid.startAt > 0 && (
-                <div>
-                  <strong className="-c-black">Start:</strong>{' '}
-                  <span
-                    className="-c-gray-light"
-                    data-testid="mobile-row-bid-starat"
-                  >
-                    {utilDate.toUserDateDisplay(bid.startAt)}
-                  </span>
-                </div>
-              )}
-              {bid.completeAt > 0 && (
-                <div data-testid="bid-completed-time">
-                  <strong className="-c-black">Complete:</strong>{' '}
-                  <span
-                    className="-c-gray-light"
-                    data-testid="mobile-row-bid-completeat"
-                  >
-                    {utilDate.toUserDateDisplay(bid.completeAt)}
-                  </span>
-                </div>
-              )}
-            </div>
-            <div>
-              <span
-                className={clsx(styles.bidList__record__range)}
-                data-testid="mobile-row-bid-range"
-              >
-                {`$ ${bidRange}`}
-              </span>
-            </div>
-          </a>
+        <Link
+          href={`/properties/${propertyId}/jobs/${job.id}/bids/${bid.id}`}
+          className={styles.bidList__record__link}
+        >
+          <div>
+            <h3
+              className={styles.bidList__record__title}
+              data-testid="mobile-row-bid-title"
+            >
+              {bid.vendor}
+            </h3>
+            {bid.startAt > 0 && (
+              <div>
+                <strong className="-c-black">Start:</strong>{' '}
+                <span
+                  className="-c-gray-light"
+                  data-testid="mobile-row-bid-starat"
+                >
+                  {utilDate.toUserDateDisplay(bid.startAt)}
+                </span>
+              </div>
+            )}
+            {bid.completeAt > 0 && (
+              <div data-testid="bid-completed-time">
+                <strong className="-c-black">Complete:</strong>{' '}
+                <span
+                  className="-c-gray-light"
+                  data-testid="mobile-row-bid-completeat"
+                >
+                  {utilDate.toUserDateDisplay(bid.completeAt)}
+                </span>
+              </div>
+            )}
+          </div>
+          <div>
+            <span
+              className={clsx(styles.bidList__record__range)}
+              data-testid="mobile-row-bid-range"
+            >
+              {`$ ${bidRange}`}
+            </span>
+          </div>
         </Link>
       ) : null}
     </li>

@@ -189,7 +189,7 @@ export default function useUpdateTemplate(
   ): TemplateModal =>
     applyLatestUpdates(
       templateUtils.update(updates, currentItem, {
-        sections: { [sectionId]: { section_type } }
+        sections: { [sectionId]: { section_type } } // eslint-disable-line camelcase
       })
     );
 

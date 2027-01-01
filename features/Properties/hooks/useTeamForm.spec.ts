@@ -1,6 +1,5 @@
 import sinon from 'sinon';
-import { act } from '@testing-library/react';
-import { renderHook } from '@testing-library/react-hooks';
+import { act, renderHook } from '@testing-library/react';
 import teamsApi from '../../../common/services/api/teams';
 
 import currentUser from '../../../common/utils/currentUser';
@@ -132,11 +131,10 @@ describe('Unit | Features | Prooperties | Hooks | Use Team Form', () => {
       hook.current.addTeam();
     });
 
-    let errResult = null;
     await act(async () => {
       await hook.current.onSubmit('update');
-      errResult = hook.current.errors.name || { message: '' };
     });
+    const errResult = hook.current.errors.name || { message: '' };
 
     const actual = errResult ? errResult.message || '' : '';
     expect(actual).toEqual(expected);
@@ -161,11 +159,10 @@ describe('Unit | Features | Prooperties | Hooks | Use Team Form', () => {
       hook.current.editTeam({ name: 'team', id: 'team-1' });
     });
 
-    let errResult = null;
     await act(async () => {
       await hook.current.onSubmit('update');
-      errResult = hook.current.errors.name || { message: '' };
     });
+    const errResult = hook.current.errors.name || { message: '' };
 
     const actual = errResult ? errResult.message || '' : '';
     expect(actual).toEqual(expected);

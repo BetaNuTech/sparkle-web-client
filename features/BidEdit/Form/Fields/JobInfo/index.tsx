@@ -37,13 +37,12 @@ const JobInfo: FunctionComponent<Props> = ({
       >
         {otherBidsText}
       </span>
-      <Link href={jobEditLink}>
-        <a
-          className={styles.form__parentLink}
-          data-testid="bid-form-edit-job-link"
-        >
-          Edit Job
-        </a>
+      <Link
+        href={jobEditLink}
+        className={styles.form__parentLink}
+        data-testid="bid-form-edit-job-link"
+      >
+        Edit Job
       </Link>
     </div>
   </>

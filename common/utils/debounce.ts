@@ -160,7 +160,7 @@ export default function debounce(
     const time = Date.now();
     const isInvoking = shouldInvoke(time);
     lastArgs = args;
-    lastThis = this;
+    lastThis = this; // eslint-disable-line @typescript-eslint/no-this-alias
     lastCallTime = time;
     if (isInvoking) {
       if (timerId === undefined) {

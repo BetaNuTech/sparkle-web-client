@@ -126,7 +126,6 @@ const update = async (
     responseJson.errors
   );
   if (apiError) {
-    apiError as Error;
     throw apiError;
   }
 };

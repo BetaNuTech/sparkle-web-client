@@ -127,10 +127,8 @@ const Header: FunctionComponent<Props> = ({
       title={
         <>
           <div className={styles.header__breadcrumb}>
-            <Link href={propertyLink}>
-              <a
-                className={styles.header__propertyName}
-              >{`${property.name}`}</a>
+            <Link href={propertyLink} className={styles.header__propertyName}>
+              {`${property.name}`}
             </Link>
             <span className={styles.header__breadcrumb}>
               &nbsp;&nbsp;/&nbsp;&nbsp;Inspection
@@ -155,9 +153,7 @@ const Header: FunctionComponent<Props> = ({
             </button>
           ) : (
             inspection.unitNumber && (
-              <span className="-fz-small">
-                Unit #: {inspection.unitNumber}
-              </span>
+              <span className="-fz-small">Unit #: {inspection.unitNumber}</span>
             )
           )}
         </>

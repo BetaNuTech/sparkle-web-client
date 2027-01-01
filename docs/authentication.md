@@ -13,8 +13,8 @@ Contains 2 components and 1 important hook
 `const { signOut } = useAuth();`
 
 ## Reading User's Session
-If you don't need to update a user's session, then you can simply use ReactFire:
+If you don't need to update a user's session, then you can simply use our ReactFire wrapper:
 ```Javascript
-import { useUser } from 'reactfire';
+import { useUser } from '../common/utils/firebaseHooks';
 const { data: authUser } = useUser();
 ```

@@ -1,5 +1,5 @@
-import 'firebase/firestore';
-import { useUser, useFirestore } from 'reactfire';
+import 'firebase/compat/firestore';
+import { useUser, useFirestore } from '../../common/utils/firebaseHooks';
 import { MainLayout } from '../../common/MainLayout';
 import Properties from '../../features/Properties';
 import useFirestoreUser from '../../common/hooks/useFirestoreUser';

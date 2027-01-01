@@ -1,5 +1,5 @@
 import sinon from 'sinon';
-import { renderHook } from '@testing-library/react-hooks';
+import { renderHook } from '@testing-library/react';
 import mockTemplateCategories from '../../__mocks__/templateCategories';
 import mockTemplates, { templateB, templateE } from '../../__mocks__/templates';
 import CategorizedTemplates from '../models/templates/categorizedTemplates';

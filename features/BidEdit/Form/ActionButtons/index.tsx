@@ -178,17 +178,16 @@ const ActionButtons: FunctionComponent<Props> = ({
     )}
     {isMobile && (
       <div className={clsx(styles.button__group, '-mt-lg', '-mr-none')}>
-        <Link href={bidLink}>
-          <a
-            className={clsx(
-              styles.button__cancel,
-              styles.button__fullwidth,
-              '-ta-center'
-            )}
-            data-testid="mobile-form-cancel"
-          >
-            Cancel
-          </a>
+        <Link
+          href={bidLink}
+          className={clsx(
+            styles.button__cancel,
+            styles.button__fullwidth,
+            '-ta-center'
+          )}
+          data-testid="mobile-form-cancel"
+        >
+          Cancel
         </Link>
       </div>
     )}

@@ -1,5 +1,5 @@
 import { ChangeEvent, FunctionComponent, useState } from 'react';
-import firebase from 'firebase/app';
+import firebase from 'firebase/compat/app';
 import { useMediaQuery } from 'react-responsive';
 import breakpoints from '../../config/breakpoints';
 import propertyModel from '../../common/models/property';

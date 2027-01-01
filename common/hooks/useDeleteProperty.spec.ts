@@ -1,5 +1,5 @@
 import sinon from 'sinon';
-import { renderHook } from '@testing-library/react-hooks';
+import { act, renderHook } from '@testing-library/react';
 import useDeleteProperties from './useDeleteProperty';
 import propertiesApi from '../services/firestore/properties';
 import errorReports from '../services/api/errorReports';
@@ -20,20 +20,14 @@ describe('Unit | Common | Hooks | Use Delete Property', () => {
     const deleteRecord = sinon.stub(propertiesApi, 'deleteRecord').resolves();
     sinon.stub(errorReports, 'send').callsFake(() => true);
 
-    await new Promise((resolve) => {
-      let confirm = false;
-      renderHook(() => {
-        const {
-          queuedPropertyForDeletion,
-          queuePropertyForDelete,
-          confirmPropertyDelete
-        } = useDeleteProperties(firestore, () => true, admin);
-        queuePropertyForDelete(target);
-        if (queuedPropertyForDeletion && !confirm) {
-          confirm = true;
-          confirmPropertyDelete().then(resolve);
-        }
-      });
+    const { result: hook } = renderHook(() =>
+      useDeleteProperties(firestore, () => true, admin)
+    );
+    act(() => {
+      hook.current.queuePropertyForDelete(target);
+    });
+    await act(async () => {
+      await hook.current.confirmPropertyDelete();
     });
 
     const result = deleteRecord.firstCall || { args: [] };
@@ -50,20 +44,14 @@ describe('Unit | Common | Hooks | Use Delete Property', () => {
     sinon.stub(propertiesApi, 'deleteRecord').resolves();
     sinon.stub(errorReports, 'send').callsFake(() => true);
 
-    await new Promise((resolve) => {
-      let confirm = false;
-      renderHook(() => {
-        const {
-          queuedPropertyForDeletion,
-          queuePropertyForDelete,
-          confirmPropertyDelete
-        } = useDeleteProperties(firestore, sendNotification, admin);
-        queuePropertyForDelete(target);
-        if (queuedPropertyForDeletion && !confirm) {
-          confirm = true;
-          confirmPropertyDelete().then(resolve);
-        }
-      });
+    const { result: hook } = renderHook(() =>
+      useDeleteProperties(firestore, sendNotification, admin)
+    );
+    act(() => {
+      hook.current.queuePropertyForDelete(target);
+    });
+    await act(async () => {
+      await hook.current.confirmPropertyDelete();
     });
 
     const result = sendNotification.firstCall || { args: [] };
@@ -84,20 +72,14 @@ describe('Unit | Common | Hooks | Use Delete Property', () => {
       .stub(globalNotification, 'send')
       .callsFake(() => true);
 
-    await new Promise((resolve) => {
-      let confirm = false;
-      renderHook(() => {
-        const {
-          queuedPropertyForDeletion,
-          queuePropertyForDelete,
-          confirmPropertyDelete
-        } = useDeleteProperties(firestore, () => true, admin);
-        queuePropertyForDelete(target);
-        if (queuedPropertyForDeletion && !confirm) {
-          confirm = true;
-          confirmPropertyDelete().then(resolve);
-        }
-      });
+    const { result: hook } = renderHook(() =>
+      useDeleteProperties(firestore, () => true, admin)
+    );
+    act(() => {
+      hook.current.queuePropertyForDelete(target);
+    });
+    await act(async () => {
+      await hook.current.confirmPropertyDelete();
     });
 
     const actual = globalNotificaion.called;
@@ -114,20 +96,14 @@ describe('Unit | Common | Hooks | Use Delete Property', () => {
     sinon.stub(propertiesApi, 'deleteRecord').rejects();
     sinon.stub(errorReports, 'send').callsFake(() => true);
 
-    await new Promise((resolve) => {
-      let confirm = false;
-      renderHook(() => {
-        const {
-          queuedPropertyForDeletion,
-          queuePropertyForDelete,
-          confirmPropertyDelete
-        } = useDeleteProperties(firestore, sendNotification, admin);
-        queuePropertyForDelete(target);
-        if (queuedPropertyForDeletion && !confirm) {
-          confirm = true;
-          confirmPropertyDelete().then(resolve).catch(resolve);
-        }
-      });
+    const { result: hook } = renderHook(() =>
+      useDeleteProperties(firestore, sendNotification, admin)
+    );
+    act(() => {
+      hook.current.queuePropertyForDelete(target);
+    });
+    await act(async () => {
+      await hook.current.confirmPropertyDelete().catch(() => null);
     });
 
     const result = sendNotification.firstCall || { args: [] };
@@ -144,20 +120,14 @@ describe('Unit | Common | Hooks | Use Delete Property', () => {
     sinon.stub(propertiesApi, 'deleteRecord').rejects();
     const sendError = sinon.stub(errorReports, 'send').callsFake(() => true);
 
-    await new Promise((resolve) => {
-      let confirm = false;
-      renderHook(() => {
-        const {
-          queuedPropertyForDeletion,
-          queuePropertyForDelete,
-          confirmPropertyDelete
-        } = useDeleteProperties(firestore, () => true, admin);
-        queuePropertyForDelete(target);
-        if (queuedPropertyForDeletion && !confirm) {
-          confirm = true;
-          confirmPropertyDelete().then(resolve).catch(resolve);
-        }
-      });
+    const { result: hook } = renderHook(() =>
+      useDeleteProperties(firestore, () => true, admin)
+    );
+    act(() => {
+      hook.current.queuePropertyForDelete(target);
+    });
+    await act(async () => {
+      await hook.current.confirmPropertyDelete().catch(() => null);
     });
 
     const actual = sendError.called;

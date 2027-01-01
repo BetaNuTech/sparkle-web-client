@@ -289,11 +289,9 @@ describe('Integration | Features | Job List', () => {
     // Header sort button
     const titleButton = screen.queryByTestId('grid-head-job-created');
 
-    await act(async () => {
-      // Twice to change the sort order to ascending
-      await userEvent.click(titleButton);
-      await userEvent.click(titleButton);
-    });
+    // Twice to change the sort order to ascending
+    await userEvent.click(titleButton);
+    await userEvent.click(titleButton);
 
     // Get all sections in table
     const sections = screen.queryAllByTestId('job-section-main');
@@ -407,11 +405,9 @@ describe('Integration | Features | Job List', () => {
     // Header sort button
     const titleButton = screen.queryByTestId('grid-head-job-updated');
 
-    await act(async () => {
-      // Twice to change the sort order to ascending
-      await userEvent.click(titleButton);
-      await userEvent.click(titleButton);
-    });
+    // Twice to change the sort order to ascending
+    await userEvent.click(titleButton);
+    await userEvent.click(titleButton);
 
     // Get all sections in table
     const sections = screen.queryAllByTestId('job-section-main');
@@ -513,11 +509,9 @@ describe('Integration | Features | Job List', () => {
     // Header sort button
     const titleButton = screen.queryByTestId('grid-head-job-type');
 
-    await act(async () => {
-      // Twice to change the sort order to ascending
-      await userEvent.click(titleButton);
-      await userEvent.click(titleButton);
-    });
+    // Twice to change the sort order to ascending
+    await userEvent.click(titleButton);
+    await userEvent.click(titleButton);
 
     // Get all sections in table
     const sections = screen.queryAllByTestId('job-section-main');
@@ -623,9 +617,7 @@ describe('Integration | Features | Job List', () => {
     // Header sort button
     const titleButton = screen.queryByTestId('mobile-header-sort');
 
-    await act(async () => {
-      await userEvent.click(titleButton);
-    });
+    await userEvent.click(titleButton);
 
     // Get all sections in table
     const sections = screen.queryAllByTestId('job-section-main');
@@ -691,11 +683,9 @@ describe('Integration | Features | Job List', () => {
     // Header sort button
     const titleButton = screen.queryByTestId('mobile-header-sort');
 
-    await act(async () => {
-      // Twice to reach at created at sort by
-      await userEvent.click(titleButton);
-      await userEvent.click(titleButton);
-    });
+    // Twice to reach at created at sort by
+    await userEvent.click(titleButton);
+    await userEvent.click(titleButton);
 
     // Get all sections in table
     const sections = screen.queryAllByTestId('job-section-main');
@@ -759,12 +749,10 @@ describe('Integration | Features | Job List', () => {
     // Header sort button
     const titleButton = screen.queryByTestId('mobile-header-sort');
 
-    await act(async () => {
-      // Thrice to reach at created at sort by
-      await userEvent.click(titleButton);
-      await userEvent.click(titleButton);
-      await userEvent.click(titleButton);
-    });
+    // Thrice to reach at created at sort by
+    await userEvent.click(titleButton);
+    await userEvent.click(titleButton);
+    await userEvent.click(titleButton);
 
     // Get all sections in table
     const sections = screen.queryAllByTestId('job-section-main');

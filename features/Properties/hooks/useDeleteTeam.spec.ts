@@ -1,5 +1,5 @@
 import sinon from 'sinon';
-import { renderHook } from '@testing-library/react-hooks';
+import { act, renderHook } from '@testing-library/react';
 import useDeleteTeam from './useDeleteTeam';
 import teamsApi from '../../../common/services/api/teams';
 import errorReports from '../../../common/services/api/errorReports';
@@ -18,17 +18,12 @@ describe('Unit | Features | Properties | Hooks | Use Delete Team', () => {
     const deleteTeam = sinon.stub(teamsApi, 'deleteTeam').resolves();
     sinon.stub(errorReports, 'send').callsFake(() => true);
 
-    await new Promise((resolve) => {
-      let confirm = false;
-      renderHook(() => {
-        const { queuedTeamForDeletion, queueTeamForDelete, confirmTeamDelete } =
-          useDeleteTeam(() => true);
-        queueTeamForDelete(target);
-        if (queuedTeamForDeletion && !confirm) {
-          confirm = true;
-          confirmTeamDelete().then(resolve);
-        }
-      });
+    const { result: hook } = renderHook(() => useDeleteTeam(() => true));
+    act(() => {
+      hook.current.queueTeamForDelete(target);
+    });
+    await act(async () => {
+      await hook.current.confirmTeamDelete();
     });
 
     const result = deleteTeam.firstCall || { args: [] };
@@ -43,17 +38,12 @@ describe('Unit | Features | Properties | Hooks | Use Delete Team', () => {
     sinon.stub(teamsApi, 'deleteTeam').resolves();
     sinon.stub(errorReports, 'send').callsFake(() => true);
 
-    await new Promise((resolve) => {
-      let confirm = false;
-      renderHook(() => {
-        const { queuedTeamForDeletion, queueTeamForDelete, confirmTeamDelete } =
-          useDeleteTeam(sendNotification);
-        queueTeamForDelete(target);
-        if (queuedTeamForDeletion && !confirm) {
-          confirm = true;
-          confirmTeamDelete().then(resolve);
-        }
-      });
+    const { result: hook } = renderHook(() => useDeleteTeam(sendNotification));
+    act(() => {
+      hook.current.queueTeamForDelete(target);
+    });
+    await act(async () => {
+      await hook.current.confirmTeamDelete();
     });
 
     const result = sendNotification.firstCall || { args: [] };
@@ -71,17 +61,12 @@ describe('Unit | Features | Properties | Hooks | Use Delete Team', () => {
     sinon.stub(teamsApi, 'deleteTeam').rejects(conflictingRequest);
     sinon.stub(errorReports, 'send').callsFake(() => true);
 
-    await new Promise((resolve) => {
-      let confirm = false;
-      renderHook(() => {
-        const { queuedTeamForDeletion, queueTeamForDelete, confirmTeamDelete } =
-          useDeleteTeam(sendNotification);
-        queueTeamForDelete(target);
-        if (queuedTeamForDeletion && !confirm) {
-          confirm = true;
-          confirmTeamDelete().then(resolve).catch(resolve);
-        }
-      });
+    const { result: hook } = renderHook(() => useDeleteTeam(sendNotification));
+    act(() => {
+      hook.current.queueTeamForDelete(target);
+    });
+    await act(async () => {
+      await hook.current.confirmTeamDelete().catch(() => null);
     });
 
     const result = sendNotification.firstCall || { args: [] };
@@ -99,17 +84,12 @@ describe('Unit | Features | Properties | Hooks | Use Delete Team', () => {
     sinon.stub(teamsApi, 'deleteTeam').rejects(conflictingRequest);
     sinon.stub(errorReports, 'send').callsFake(() => true);
 
-    await new Promise((resolve) => {
-      let confirm = false;
-      renderHook(() => {
-        const { queuedTeamForDeletion, queueTeamForDelete, confirmTeamDelete } =
-          useDeleteTeam(sendNotification);
-        queueTeamForDelete(target);
-        if (queuedTeamForDeletion && !confirm) {
-          confirm = true;
-          confirmTeamDelete().then(resolve).catch(resolve);
-        }
-      });
+    const { result: hook } = renderHook(() => useDeleteTeam(sendNotification));
+    act(() => {
+      hook.current.queueTeamForDelete(target);
+    });
+    await act(async () => {
+      await hook.current.confirmTeamDelete().catch(() => null);
     });
 
     const result = sendNotification.firstCall || { args: [] };
@@ -125,17 +105,12 @@ describe('Unit | Features | Properties | Hooks | Use Delete Team', () => {
     sinon.stub(teamsApi, 'deleteTeam').rejects(new ErrorServerInternal());
     sinon.stub(errorReports, 'send').callsFake(() => true);
 
-    await new Promise((resolve) => {
-      let confirm = false;
-      renderHook(() => {
-        const { queuedTeamForDeletion, queueTeamForDelete, confirmTeamDelete } =
-          useDeleteTeam(sendNotification);
-        queueTeamForDelete(target);
-        if (queuedTeamForDeletion && !confirm) {
-          confirm = true;
-          confirmTeamDelete().then(resolve).catch(resolve);
-        }
-      });
+    const { result: hook } = renderHook(() => useDeleteTeam(sendNotification));
+    act(() => {
+      hook.current.queueTeamForDelete(target);
+    });
+    await act(async () => {
+      await hook.current.confirmTeamDelete().catch(() => null);
     });
 
     const result = sendNotification.firstCall || { args: [] };
@@ -151,17 +126,12 @@ describe('Unit | Features | Properties | Hooks | Use Delete Team', () => {
     sinon.stub(teamsApi, 'deleteTeam').rejects(new ErrorServerInternal());
     const sendError = sinon.stub(errorReports, 'send').callsFake(() => true);
 
-    await new Promise((resolve) => {
-      let confirm = false;
-      renderHook(() => {
-        const { queuedTeamForDeletion, queueTeamForDelete, confirmTeamDelete } =
-          useDeleteTeam(sendNotification);
-        queueTeamForDelete(target);
-        if (queuedTeamForDeletion && !confirm) {
-          confirm = true;
-          confirmTeamDelete().then(resolve).catch(resolve);
-        }
-      });
+    const { result: hook } = renderHook(() => useDeleteTeam(sendNotification));
+    act(() => {
+      hook.current.queueTeamForDelete(target);
+    });
+    await act(async () => {
+      await hook.current.confirmTeamDelete().catch(() => null);
     });
 
     const actual = sendError.called;

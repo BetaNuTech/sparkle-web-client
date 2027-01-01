@@ -39,9 +39,7 @@ const DesktopHeader: FunctionComponent<Props> = ({
       <div className={styles.header__content}>
         <div className={styles.header__content__main}>
           {backLink && (
-            <Link href={backLink}>
-              <a className={styles.header__backButton}></a>
-            </Link>
+            <Link href={backLink} className={styles.header__backButton}></Link>
           )}
 
           <h1

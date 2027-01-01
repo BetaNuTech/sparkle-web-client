@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import { FunctionComponent } from 'react';
-import firebase from 'firebase/app';
+import firebase from 'firebase/compat/app';
 import { deficientItemsHistoryTitles } from '../../../config/deficientItems';
 import useQueryUsers from '../../../common/hooks/useQueryUsers';
 import Modal, { Props as ModalProps } from '../../../common/Modal';

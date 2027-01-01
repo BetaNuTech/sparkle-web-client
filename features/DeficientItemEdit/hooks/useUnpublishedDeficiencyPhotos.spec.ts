@@ -1,6 +1,5 @@
 import sinon from 'sinon';
-import { act } from '@testing-library/react';
-import { renderHook } from '@testing-library/react-hooks';
+import { act, renderHook } from '@testing-library/react';
 import moment from 'moment';
 import deficientItemPhotos from '../../../common/services/indexedDB/deficientItemPhotos';
 import currentUser from '../../../common/utils/currentUser';

@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import { FunctionComponent, useEffect, useState } from 'react';
-import { useFirestore } from 'reactfire';
+import { useFirestore } from '../../../common/utils/firebaseHooks';
 import Modal, { Props as ModalProps } from '../../../common/Modal';
 import modalStyles from '../../../common/Modal/styles.module.scss';
 import propertyModel from '../../../common/models/property';

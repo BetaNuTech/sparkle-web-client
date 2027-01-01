@@ -1,5 +1,5 @@
 import sinon from 'sinon';
-import { renderHook } from '@testing-library/react-hooks';
+import { renderHook } from '@testing-library/react';
 import useTrelloBoards from './useTrelloBoards';
 import trelloApi from '../../../common/services/api/trello';
 
@@ -16,7 +16,7 @@ describe('Unit | Features | Property Edit | Hooks | Use Trello Boards', () => {
     const expected = true;
     const getUser = sinon
       .stub(trelloApi, 'findAllBoards')
-      .returns(emptyCollectionResult);
+      .resolves(emptyCollectionResult);
     renderHook(() => useTrelloBoards());
 
     const actual = getUser.called;

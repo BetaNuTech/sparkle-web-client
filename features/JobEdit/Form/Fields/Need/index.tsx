@@ -13,7 +13,7 @@ interface Props {
 }
 
 const Need = forwardRef<
-  HTMLInputElement,
+  HTMLTextAreaElement,
   Props & ReturnType<UseFormRegister<any>>
 >(
   (

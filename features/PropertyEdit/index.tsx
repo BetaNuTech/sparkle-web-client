@@ -1,7 +1,7 @@
 import { FunctionComponent, useState, ChangeEvent, MouseEvent } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import Router from 'next/router';
-import { useFirestore } from 'reactfire';
+import { useFirestore } from '../../common/utils/firebaseHooks';
 import useSearching from '../../common/hooks/useSearching';
 
 import usePropertyForm from './hooks/usePropertyForm';

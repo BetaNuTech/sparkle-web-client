@@ -1,5 +1,4 @@
-import { renderHook } from '@testing-library/react-hooks';
-import { act } from '@testing-library/react';
+import { renderHook, act } from '@testing-library/react';
 import deepClone from '../../../__tests__/helpers/deepClone';
 import useUsersFilter from './useUsersFilter';
 import {
@@ -11,7 +10,14 @@ import {
   noAccess
 } from '../../../__mocks__/users';
 
-const USERS = [admin, corporate, teamLead, teamMember, propertyMember, noAccess];
+const USERS = [
+  admin,
+  corporate,
+  teamLead,
+  teamMember,
+  propertyMember,
+  noAccess
+];
 
 describe('Unit | features | Users | Hooks | useUsersFilter', () => {
   test('should return all users when no filter is selected', () => {

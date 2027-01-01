@@ -1,4 +1,4 @@
-import { renderHook, act } from '@testing-library/react-hooks';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import sinon from 'sinon';
 import yardiApi from '../../../common/services/api/yardi';
 import errorReports from '../../../common/services/api/errorReports';
@@ -42,11 +42,11 @@ describe('Unit | Features | Property Work Orders | Hooks | Use Work Order Attach
     sinon
       .stub(yardiApi, 'getWorkOrderAttachmentsRequest')
       .resolves(attachments);
-    const { result, waitForNextUpdate } = renderHook(() =>
+    const { result } = renderHook(() =>
       useWorkOrderAttachments(() => null, 'property-1', '531781')
     );
     expect(result.current.status).toEqual('loading');
-    await waitForNextUpdate();
+    await waitFor(() => expect(result.current.status).not.toEqual('loading'));
     expect(result.current.status).toEqual('success');
     expect(result.current.data).toEqual(attachments);
   });
@@ -56,10 +56,10 @@ describe('Unit | Features | Property Work Orders | Hooks | Use Work Order Attach
       .stub(yardiApi, 'getWorkOrderAttachmentsRequest')
       .rejects(new ErrorForbidden('no'));
     const report = sinon.stub(errorReports, 'send').resolves();
-    const { result, waitForNextUpdate } = renderHook(() =>
+    const { result } = renderHook(() =>
       useWorkOrderAttachments(() => null, 'property-1', '531781')
     );
-    await waitForNextUpdate();
+    await waitFor(() => expect(result.current.status).not.toEqual('loading'));
     expect(result.current.status).toEqual('error');
     expect(result.current.error).toContain('permission');
     expect(report.called).toEqual(false);
@@ -70,10 +70,10 @@ describe('Unit | Features | Property Work Orders | Hooks | Use Work Order Attach
       .stub(yardiApi, 'getWorkOrderAttachmentsRequest')
       .rejects(Error('boom'));
     const report = sinon.stub(errorReports, 'send').resolves();
-    const { result, waitForNextUpdate } = renderHook(() =>
+    const { result } = renderHook(() =>
       useWorkOrderAttachments(() => null, 'property-1', '531781')
     );
-    await waitForNextUpdate();
+    await waitFor(() => expect(result.current.status).not.toEqual('loading'));
     expect(result.current.status).toEqual('error');
     expect(report.called).toEqual(true);
   });
@@ -89,10 +89,10 @@ describe('Unit | Features | Property Work Orders | Hooks | Use Work Order Attach
     const get = sinon
       .stub(yardiApi, 'getWorkOrderAttachmentRequest')
       .resolves(full);
-    const { result, waitForNextUpdate } = renderHook(() =>
+    const { result } = renderHook(() =>
       useWorkOrderAttachments(() => null, 'property-1', '531781')
     );
-    await waitForNextUpdate();
+    await waitFor(() => expect(result.current.status).not.toEqual('loading'));
 
     let loaded = null;
     await act(async () => {
@@ -112,10 +112,10 @@ describe('Unit | Features | Property Work Orders | Hooks | Use Work Order Attach
       .stub(yardiApi, 'createWorkOrderAttachmentRequest')
       .resolves(yardiWorkOrderAttachmentImage);
     const sendNotification = sinon.spy();
-    const { result, waitForNextUpdate } = renderHook(() =>
+    const { result } = renderHook(() =>
       useWorkOrderAttachments(sendNotification, 'property-1', '531781')
     );
-    await waitForNextUpdate();
+    await waitFor(() => expect(result.current.status).not.toEqual('loading'));
 
     await act(async () => {
       await result.current.upload(null, '');
@@ -143,10 +143,10 @@ describe('Unit | Features | Property Work Orders | Hooks | Use Work Order Attach
     sinon
       .stub(yardiApi, 'createWorkOrderAttachmentRequest')
       .rejects(badRequest('/attachment', 'Invalid File Extension: exe'));
-    const { result, waitForNextUpdate } = renderHook(() =>
+    const { result } = renderHook(() =>
       useWorkOrderAttachments(() => null, 'property-1', '531781')
     );
-    await waitForNextUpdate();
+    await waitFor(() => expect(result.current.status).not.toEqual('loading'));
 
     await act(async () => {
       await result.current.upload(new File(['x'], 'virus.exe'), '');
@@ -162,10 +162,10 @@ describe('Unit | Features | Property Work Orders | Hooks | Use Work Order Attach
     const create = sinon
       .stub(yardiApi, 'createWorkOrderAttachmentRequest')
       .resolves(yardiWorkOrderAttachmentImage);
-    const { result, waitForNextUpdate } = renderHook(() =>
+    const { result } = renderHook(() =>
       useWorkOrderAttachments(() => null, 'property-1', '531781')
     );
-    await waitForNextUpdate();
+    await waitFor(() => expect(result.current.status).not.toEqual('loading'));
 
     await act(async () => {
       await result.current.upload(

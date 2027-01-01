@@ -1,5 +1,5 @@
 import sinon from 'sinon';
-import { renderHook } from '@testing-library/react-hooks';
+import { renderHook } from '@testing-library/react';
 import { act } from 'react-dom/test-utils';
 import currentUser from '../../../common/utils/currentUser';
 import errorReports from '../../../common/services/api/errorReports';
@@ -20,10 +20,10 @@ describe('Unit | Common | Hooks | Use Deficient Item', () => {
       .stub(deficientItemsApi, 'createTrelloCard')
       .resolves(true);
 
+    const { result } = renderHook(() =>
+      useTrelloCard(sendNotification, 'deficient-item-1')
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useTrelloCard(sendNotification, 'deficient-item-1')
-      );
       await result.current.onCreateTrelloCard();
     });
 
@@ -40,10 +40,10 @@ describe('Unit | Common | Hooks | Use Deficient Item', () => {
     // Stub create response
     sinon.stub(deficientItemsApi, 'createTrelloCard').rejects();
 
+    const { result } = renderHook(() =>
+      useTrelloCard(sendNotification, 'deficient-item-1')
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useTrelloCard(sendNotification, 'deficient-item-1')
-      );
       await result.current.onCreateTrelloCard();
     });
 

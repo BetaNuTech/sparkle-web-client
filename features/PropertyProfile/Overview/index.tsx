@@ -168,13 +168,12 @@ const Overview: FunctionComponent<Props> = ({
         )}
         <div>
           {canUserAccessJob ? (
-            <Link href={jobLink}>
-              <a
-                className={clsx(styles.propertyProfile__overview__linkButton)}
-                data-testid="property-profile-view-jobs"
-              >
-                View Jobs
-              </a>
+            <Link
+              href={jobLink}
+              className={clsx(styles.propertyProfile__overview__linkButton)}
+              data-testid="property-profile-view-jobs"
+            >
+              View Jobs
             </Link>
           ) : null}
           <LinkFeature

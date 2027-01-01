@@ -1,6 +1,5 @@
 import sinon from 'sinon';
-import { act, waitFor } from '@testing-library/react';
-import { renderHook } from '@testing-library/react-hooks';
+import { act, waitFor, renderHook } from '@testing-library/react';
 import slackApi from '../../../common/services/api/slack';
 import useSlack, {
   USER_NOTIFICATIONS,

@@ -1,6 +1,6 @@
 import { FunctionComponent, useState } from 'react';
-import { useFirestore } from 'reactfire';
 import Router from 'next/router';
+import { useFirestore } from '../../common/utils/firebaseHooks';
 import userModel from '../../common/models/user';
 import templateModel from '../../common/models/template';
 import useProperty from '../../common/hooks/useProperty';

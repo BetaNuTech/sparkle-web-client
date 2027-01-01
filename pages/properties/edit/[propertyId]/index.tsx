@@ -1,7 +1,7 @@
-import 'firebase/firestore';
+import 'firebase/compat/firestore';
 import { FunctionComponent, useEffect } from 'react';
-import { useFirestore, useUser } from 'reactfire';
 import Router, { useRouter } from 'next/router';
+import { useFirestore, useUser } from '../../../../common/utils/firebaseHooks';
 import useProperty from '../../../../common/hooks/useProperty';
 import useTeams from '../../../../features/Properties/hooks/useTeams';
 import useTemplates from '../../../../common/hooks/useTemplates';

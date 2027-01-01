@@ -1,7 +1,6 @@
 import sinon from 'sinon';
 
-import { act } from '@testing-library/react';
-import { renderHook } from '@testing-library/react-hooks';
+import { act, renderHook } from '@testing-library/react';
 import userApi from '../../../common/services/api/users';
 import useUserEdit, {
   errors,

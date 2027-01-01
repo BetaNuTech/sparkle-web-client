@@ -49,51 +49,49 @@ const Item: FunctionComponent<ItemProps> = ({
           >
             <div className={styles.jobList__record__edit}>
               <Link href={`/properties/${propertyId}/jobs/edit/${job.id}`}>
-                <a>
-                  <h3
-                    className={styles.jobList__record__title}
-                    data-testid="mobile-row-job-title"
+                <h3
+                  className={styles.jobList__record__title}
+                  data-testid="mobile-row-job-title"
+                >
+                  {job.title}
+                </h3>
+                <div className={styles.jobList__record__row}>
+                  <strong className="-c-black">Created:</strong>{' '}
+                  <span
+                    className="-c-gray-light"
+                    data-testid="mobile-row-job-created"
                   >
-                    {job.title}
-                  </h3>
-                  <div className={styles.jobList__record__row}>
-                    <strong className="-c-black">Created:</strong>{' '}
-                    <span
-                      className="-c-gray-light"
-                      data-testid="mobile-row-job-created"
-                    >
-                      {utilDate.toUserDateTimeDisplay(job.createdAt)}
-                    </span>
-                  </div>
-                  <div
-                    className={styles.jobList__record__row}
-                    data-testid="job-updated-time"
+                    {utilDate.toUserDateTimeDisplay(job.createdAt)}
+                  </span>
+                </div>
+                <div
+                  className={styles.jobList__record__row}
+                  data-testid="job-updated-time"
+                >
+                  <strong className="-c-black">Updated:</strong>{' '}
+                  <span
+                    className="-c-gray-light"
+                    data-testid="mobile-row-job-updated"
                   >
-                    <strong className="-c-black">Updated:</strong>{' '}
-                    <span
-                      className="-c-gray-light"
-                      data-testid="mobile-row-job-updated"
-                    >
-                      {utilDate.toUserDateTimeDisplay(job.updatedAt)}
-                    </span>
-                  </div>
-                </a>
+                    {utilDate.toUserDateTimeDisplay(job.updatedAt)}
+                  </span>
+                </div>
               </Link>
             </div>
             <div className={styles.jobList__record__bid}>
               <Link href={viewBidLink}>
-                <a>
-                  <span
-                    className={clsx(
-                      styles.jobList__record__type,
-                      colors[configJobs.typeColors[job.type]]
-                    )}
-                    data-testid="mobile-row-job-type"
-                  >
-                    {utilString.titleize(job.type)}
-                  </span>
-                  <span className={styles.jobList__record__bidLink}>View Bids</span>
-                </a>
+                <span
+                  className={clsx(
+                    styles.jobList__record__type,
+                    colors[configJobs.typeColors[job.type]]
+                  )}
+                  data-testid="mobile-row-job-type"
+                >
+                  {utilString.titleize(job.type)}
+                </span>
+                <span className={styles.jobList__record__bidLink}>
+                  View Bids
+                </span>
               </Link>
             </div>
           </div>
@@ -105,8 +103,11 @@ const Item: FunctionComponent<ItemProps> = ({
               isSwipeOpen && styles.swipeReveal__reveal
             )}
           >
-            <Link href={`/properties/${propertyId}/jobs/edit/${job.id}`}>
-              <a className={styles.swipeReveal__editButton}>Edit</a>
+            <Link
+              href={`/properties/${propertyId}/jobs/edit/${job.id}`}
+              className={styles.swipeReveal__editButton}
+            >
+              Edit
             </Link>
           </div>
         </>

@@ -1,4 +1,4 @@
-import firebase from 'firebase/app';
+import firebase from 'firebase/compat/app';
 import { useState, ChangeEvent } from 'react';
 import bidModel from '../../../common/models/bid';
 import useStorage, { StorageResult } from '../../../common/hooks/useStorage';

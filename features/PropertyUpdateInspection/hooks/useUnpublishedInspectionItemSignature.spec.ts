@@ -1,6 +1,5 @@
 import sinon from 'sinon';
-import { act } from '@testing-library/react';
-import { renderHook } from '@testing-library/react-hooks';
+import { act, renderHook } from '@testing-library/react';
 import { selectedCheckmarkItem } from '../../../__mocks__/inspections';
 import inspectionSignature from '../../../common/services/indexedDB/inspectionSignature';
 import useUnpublishedInspectionItemSignature from './useUnpublishedInspectionItemSignature';
