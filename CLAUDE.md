@@ -107,10 +107,10 @@ IndexedDB (offline storage) ←→ Unpublished Updates
 
 ### Key Technologies
 
-- **Next.js 12** - React framework with SSR/SSG
+- **Next.js 15** (pages router) - React framework with SSR/SSG
 - **TypeScript** - Type safety throughout
-- **Firebase 8.6** - Auth, Firestore, Storage
-- **ReactFire** - Firebase React bindings
+- **Firebase 12** - Auth, Firestore, Storage, through the `firebase/compat/*` entry points
+- **ReactFire 4** - Firebase React bindings. Import the hooks from `common/utils/firebaseHooks.ts`, not from `reactfire`
 - **Dexie** - IndexedDB wrapper for offline
 - **SCSS Modules** - Component-scoped styling
 - **React Hook Form + Yup** - Form handling and validation

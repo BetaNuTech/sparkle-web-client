@@ -95,8 +95,8 @@ const Header: FunctionComponent<Props> = ({
       ) : (
         <>
           <div className={styles.header__breadcrumbs}>
-            <Link href="/templates">
-              <a className={styles.header__link}>Templates</a>
+            <Link href="/templates" className={styles.header__link}>
+              Templates
             </Link>
             <span title={templateName} className={styles.header__text}>
               &nbsp;&nbsp;/&nbsp;&nbsp; {templateName}

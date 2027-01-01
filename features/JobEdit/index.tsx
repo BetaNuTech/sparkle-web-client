@@ -1,7 +1,7 @@
 import { FunctionComponent } from 'react';
-import { useFirestore } from 'reactfire';
 import { useMediaQuery } from 'react-responsive';
 import clsx from 'clsx';
+import { useFirestore } from '../../common/utils/firebaseHooks';
 import userModel from '../../common/models/user';
 import propertyModel from '../../common/models/property';
 import jobModel from '../../common/models/job';

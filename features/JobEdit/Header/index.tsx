@@ -38,13 +38,12 @@ const Header: FunctionComponent<JobsHeaderModel> = ({
   const RightSide = () => (
     <>
       <div className={parentStyles.button__group}>
-        <Link href={jobLink}>
-          <a
-            className={clsx(parentStyles.button__cancel)}
-            data-testid="jobedit-header-cancel"
-          >
-            Cancel
-          </a>
+        <Link
+          href={jobLink}
+          className={clsx(parentStyles.button__cancel)}
+          data-testid="jobedit-header-cancel"
+        >
+          Cancel
         </Link>
       </div>
       {!isJobComplete && (
@@ -109,14 +108,12 @@ const Header: FunctionComponent<JobsHeaderModel> = ({
       title={
         <>
           <div className={styles.header__breadcrumb}>
-            <Link href={propertyLink}>
-              <a
-                className={styles.header__propertyName}
-              >{`${property.name}`}</a>
+            <Link href={propertyLink} className={styles.header__propertyName}>
+              {`${property.name}`}
             </Link>
             <span>&nbsp;&nbsp;/&nbsp;&nbsp;</span>
-            <Link href={jobLink}>
-              <a className={styles.header__propertyName}>Jobs</a>
+            <Link href={jobLink} className={styles.header__propertyName}>
+              Jobs
             </Link>
             {!isNewJob && (
               <span className={styles.header__breadcrumb}>

@@ -48,13 +48,12 @@ const Header: FunctionComponent<Props> = ({
   const RightSide = () => (
     <>
       <div className={parentStyles.button__group}>
-        <Link href={bidLink}>
-          <a
-            className={clsx(parentStyles.button__cancel)}
-            data-testid="bidedit-header-cancel"
-          >
-            Cancel
-          </a>
+        <Link
+          href={bidLink}
+          className={clsx(parentStyles.button__cancel)}
+          data-testid="bidedit-header-cancel"
+        >
+          Cancel
         </Link>
       </div>
       {!isNewBid &&
@@ -153,18 +152,16 @@ const Header: FunctionComponent<Props> = ({
       title={
         <>
           <div className={styles.header__breadcrumb}>
-            <Link href={propertyLink}>
-              <a
-                className={styles.header__propertyName}
-              >{`${property.name}`}</a>
+            <Link href={propertyLink} className={styles.header__propertyName}>
+              {`${property.name}`}
             </Link>
             <span>&nbsp;&nbsp;/&nbsp;&nbsp;</span>
-            <Link href={jobLink}>
-              <a className={styles.header__propertyName}>Jobs</a>
+            <Link href={jobLink} className={styles.header__propertyName}>
+              Jobs
             </Link>
             <span>&nbsp;&nbsp;/&nbsp;&nbsp;</span>
-            <Link href={bidListLink}>
-              <a className={styles.header__propertyName}>Bids</a>
+            <Link href={bidListLink} className={styles.header__propertyName}>
+              Bids
             </Link>
             {!isNewBid && (
               <span className={styles.header__breadcrumb}>

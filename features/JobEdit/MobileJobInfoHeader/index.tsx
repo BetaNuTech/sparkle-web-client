@@ -28,14 +28,18 @@ const MobileJobInfoHeader: FunctionComponent<Props> = ({
   >
     <div className={styles.job__info__header__separated}>
       <div className={styles.job__info__header__breadcrumb}>
-        <Link href={propertyLink}>
-          <a
-            className={styles.job__info__header__breadcrumb__text}
-          >{`${property.name}`}</a>
+        <Link
+          href={propertyLink}
+          className={styles.job__info__header__breadcrumb__text}
+        >
+          {`${property.name}`}
         </Link>
         <span>&nbsp;&nbsp;/&nbsp;&nbsp;</span>
-        <Link href={jobLink}>
-          <a className={styles.job__info__header__breadcrumb__text}>Jobs</a>
+        <Link
+          href={jobLink}
+          className={styles.job__info__header__breadcrumb__text}
+        >
+          Jobs
         </Link>
         {!isNewJob && (
           <span className={styles.job__info__header__breadcrumb}>

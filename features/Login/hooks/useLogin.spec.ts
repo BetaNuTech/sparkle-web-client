@@ -1,5 +1,6 @@
 import sinon from 'sinon';
-import { renderHook } from '@testing-library/react-hooks';
+import * as nextRouter from 'next/router';
+import { renderHook } from '@testing-library/react';
 import { act } from 'react-dom/test-utils';
 import authApi, { REFUSAL_NOT_SET_UP } from '../../../common/services/auth';
 
@@ -66,6 +67,24 @@ describe('Unit | Features | Login | Hooks | UseLogin', () => {
     });
     const actual = setHref.getCall(0).args[0];
     expect(actual).toEqual(expected);
+  });
+
+  test('should return to the page that required a login', async () => {
+    const expected = 'http://localhost/properties/property-1/';
+    const sendNotification = sinon.spy();
+
+    sinon.stub(nextRouter, 'useRouter').returns({
+      query: { request: encodeURIComponent(expected) }
+    } as any);
+    sinon.stub(authApi, 'signInWithEmailAndPassword').resolves();
+    const setHref = sinon.stub(winLocation, 'setHref');
+
+    const { result } = renderHook(() => useLogin(sendNotification));
+    await act(async () => {
+      result.current.signIn('test@test.com', 'password');
+      await wait(100);
+    });
+    expect(setHref.getCall(0).args[0]).toEqual(expected);
   });
 
   test('should sign a google user in and redirect on success', async () => {

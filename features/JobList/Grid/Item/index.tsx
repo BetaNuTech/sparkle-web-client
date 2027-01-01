@@ -34,47 +34,48 @@ const ListItem: FunctionComponent<ListItemProps> = ({
       ref={ref}
     >
       {isVisible ? (
-        <Link href={`/properties/${propertyId}/jobs/edit/${job.id}`}>
-          <a className={parentStyles.propertyJobs__gridRow__link}>
-            <div
-              className={parentStyles.propertyJobs__gridRow__column}
-              data-testid="grid-row-job-title"
+        <Link
+          href={`/properties/${propertyId}/jobs/edit/${job.id}`}
+          className={parentStyles.propertyJobs__gridRow__link}
+        >
+          <div
+            className={parentStyles.propertyJobs__gridRow__column}
+            data-testid="grid-row-job-title"
+          >
+            {job.title}
+          </div>
+          <div
+            className={parentStyles.propertyJobs__gridRow__column}
+            data-testid="grid-row-job-created"
+          >
+            {utilDate.toUserDateTimeDisplay(job.createdAt)}
+          </div>
+          <div
+            className={parentStyles.propertyJobs__gridRow__column}
+            data-testid="grid-row-job-updated"
+          >
+            {utilDate.toUserDateTimeDisplay(job.updatedAt)}
+          </div>
+          <div
+            className={parentStyles.propertyJobs__gridRow__column}
+            data-testid="grid-row-job-type"
+          >
+            <span
+              className={clsx(
+                parentStyles.propertyJobs__gridRow__type,
+                colors[configJobs.typeColors[job.type]]
+              )}
+              data-testid="grid-row-job-type-label"
+              title={jobType}
             >
-              {job.title}
-            </div>
-            <div
-              className={parentStyles.propertyJobs__gridRow__column}
-              data-testid="grid-row-job-created"
-            >
-              {utilDate.toUserDateTimeDisplay(job.createdAt)}
-            </div>
-            <div
-              className={parentStyles.propertyJobs__gridRow__column}
-              data-testid="grid-row-job-updated"
-            >
-              {utilDate.toUserDateTimeDisplay(job.updatedAt)}
-            </div>
-            <div
-              className={parentStyles.propertyJobs__gridRow__column}
-              data-testid="grid-row-job-type"
-            >
-              <span
-                className={clsx(
-                  parentStyles.propertyJobs__gridRow__type,
-                  colors[configJobs.typeColors[job.type]]
-                )}
-                data-testid="grid-row-job-type-label"
-                title={jobType}
-              >
-                {jobType}
-              </span>
-            </div>
-            <div className={parentStyles.propertyJobs__gridRow__column}>
-              <Link href={viewBidLink}>
-                <span>View Bids</span>
-              </Link>
-            </div>
-          </a>
+              {jobType}
+            </span>
+          </div>
+          <div className={parentStyles.propertyJobs__gridRow__column}>
+            <Link href={viewBidLink} legacyBehavior>
+              <span>View Bids</span>
+            </Link>
+          </div>
         </Link>
       ) : null}
     </li>

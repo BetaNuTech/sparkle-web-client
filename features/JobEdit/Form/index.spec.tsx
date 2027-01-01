@@ -5,11 +5,11 @@ import {
   screen,
   fireEvent,
   act,
-  waitFor
+  waitFor,
+  renderHook
 } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { UseFormRegister, FormState } from 'react-hook-form';
-import { renderHook } from '@testing-library/react-hooks';
 import FormInputs from './FormInputs';
 import formErrors from './errors';
 
@@ -448,22 +448,20 @@ describe('Unit | Features | Job Edit | Form', () => {
       sowValidationOptions,
       onSubmit: sinon.spy()
     };
-    await act(async () => {
-      render(<JobForm {...props} />);
-      const formTitle = screen.queryByTestId('job-form-title');
-      const formDescription = screen.queryByTestId(
-        'job-form-description'
-      ) as HTMLTextAreaElement;
-      const formScope = screen.queryByTestId('job-form-scope');
-      // Set empty value for need
-      await fireEvent.change(formTitle, { target: { value: '' } });
-      // Set empty value for need
-      await fireEvent.change(formDescription, { target: { value: '' } });
-      // Set empty value for scope
-      await fireEvent.change(formScope, { target: { value: '' } });
-      const [submit] = await screen.findAllByTestId('job-form-submit');
-      await userEvent.click(submit);
-    });
+    render(<JobForm {...props} />);
+    const formTitle = screen.queryByTestId('job-form-title');
+    const formDescription = screen.queryByTestId(
+      'job-form-description'
+    ) as HTMLTextAreaElement;
+    const formScope = screen.queryByTestId('job-form-scope');
+    // Set empty value for need
+    await fireEvent.change(formTitle, { target: { value: '' } });
+    // Set empty value for need
+    await fireEvent.change(formDescription, { target: { value: '' } });
+    // Set empty value for scope
+    await fireEvent.change(formScope, { target: { value: '' } });
+    const [submit] = await screen.findAllByTestId('job-form-submit');
+    await userEvent.click(submit);
 
     // It should be true because error message will come as they are required
     expect(formState.errors.title.message).toBe(formErrors.titleRequired);

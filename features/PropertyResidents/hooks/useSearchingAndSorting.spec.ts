@@ -1,5 +1,5 @@
 import { ChangeEvent } from 'react';
-import { renderHook } from '@testing-library/react-hooks';
+import { renderHook } from '@testing-library/react';
 import { act } from 'react-dom/test-utils';
 import ResidentModel from '../../../common/models/yardi/resident';
 import { shuffle } from '../../../__tests__/helpers/array';

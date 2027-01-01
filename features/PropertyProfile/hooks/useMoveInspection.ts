@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import firebase from 'firebase/app';
+import firebase from 'firebase/compat/app';
 
 import UserModel from '../../../common/models/user';
 import PropertyModel from '../../../common/models/property';

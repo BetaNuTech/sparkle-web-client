@@ -46,12 +46,12 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/deploym
 
 ### Core Framework and UI
 
-1. **next (^12.1.0)**
+1. **next (^15.5.31)**
    - A React framework for server-rendered applications
    - Used as the foundation of your application, providing routing, server-side rendering, and build optimization
    - Evident from your `next.config.js` and the project structure with `/pages` directory
 
-2. **react (17.0.2) & react-dom (17.0.2)**
+2. **react (^18.3.1) & react-dom (^18.3.1)**
    - Core libraries for building user interfaces
    - Used throughout your application for creating components and rendering them to the DOM
 
@@ -61,17 +61,18 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/deploym
 
 ### Firebase and Backend Integration
 
-4. **firebase (^8.6.0)**
+4. **firebase (^12.19.0)**
    - Backend-as-a-Service platform for authentication, database, storage, and more
    - Used extensively in your project for:
-     - Authentication (`firebase/auth`)
-     - Cloud Storage for file uploads (`firebase/storage`)
+     - Authentication (`firebase/compat/auth`)
+     - Cloud Storage for file uploads (`firebase/compat/storage`)
      - Firestore database for data management
    - Initialized in `common/utils/initFirebase.ts`
+   - Uses the `firebase/compat/*` entry points, which keep the version 8 style API
 
-5. **reactfire (^3.0.0-rc.0)**
+5. **reactfire (^4.4.0)**
    - React bindings for Firebase
-   - Used for hooks like `useFirestoreCollectionData` and `useFirestoreDocData` to interact with Firestore
+   - Wrapped by `common/utils/firebaseHooks.ts`, which exports hooks like `useFirestoreCollectionData` and `useFirestoreDocData`. Import them from there, not from `reactfire`
    - Seen in multiple service files like `common/services/firestore/templates.ts`
 
 ### Form Handling and Validation
@@ -106,7 +107,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/deploym
     - Toast notification library
     - Used for displaying notifications to users
 
-13. **swiper (6.8.4)**
+13. **swiper (^12.2.0)**
     - Touch slider library
     - Used for creating carousels and sliders in your UI
 
@@ -116,15 +117,15 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/deploym
 
 ### Data Management and Utilities
 
-15. **immer (^9.0.2)**
+15. **immer (^9.0.21)**
     - Library for working with immutable state
     - Allows for simpler state updates in a more mutable style
 
-16. **moment (^2.29.1)**
+16. **moment (^2.30.1)**
     - Date manipulation library
     - Used for handling dates and times
 
-17. **dexie (^3.2.0)**
+17. **dexie (^3.2.7)**
     - IndexedDB wrapper
     - Used for client-side storage, likely for offline capabilities
 
@@ -136,7 +137,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/deploym
     - Utility library for asynchronous JavaScript
     - Provides functions for working with asynchronous code
 
-20. **handlebars (^4.7.7)**
+20. **handlebars (^4.7.10)**
     - Templating engine
     - Used for generating dynamic content from templates
 

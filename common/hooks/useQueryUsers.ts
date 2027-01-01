@@ -1,4 +1,4 @@
-import firebase from 'firebase/app';
+import firebase from 'firebase/compat/app';
 import userApi, { UserCollectionResult } from '../services/firestore/users';
 
 // Query users  by their IDs

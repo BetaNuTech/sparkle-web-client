@@ -12,7 +12,7 @@ interface Props {
 }
 
 const VendorDetailsInput = forwardRef<
-  HTMLInputElement,
+  HTMLTextAreaElement,
   Props & ReturnType<UseFormRegister<any>>
 >(({ defaultValue, isLoading, isBidComplete, formState, ...props }, ref) => (
   <div className={styles.form__group}>

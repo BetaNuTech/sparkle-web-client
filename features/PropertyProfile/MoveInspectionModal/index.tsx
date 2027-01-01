@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import { FunctionComponent } from 'react';
-import firebase from 'firebase/app';
+import firebase from 'firebase/compat/app';
 import getConfig from 'next/config';
 import Modal, { Props as ModalProps } from '../../../common/Modal';
 import baseStyles from '../../../common/Modal/styles.module.scss';

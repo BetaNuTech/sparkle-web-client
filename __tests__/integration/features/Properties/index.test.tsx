@@ -245,28 +245,26 @@ describe('Integration | Features | Properties', () => {
       }
     });
 
-    await act(async () => {
-      render(
-        <Properties
-          user={user}
-          forceVisible={FORCE_VISIBLE}
-          properties={properties}
-          propertiesMemo=""
-          teams={mockTeams}
-          teamsMemo=""
-        />,
-        {
-          properties: shuffle(properties), // randomized properties
-          contextWidth: breakpoints.tablet.maxWidth // set to mobile UI
-        }
-      );
+    render(
+      <Properties
+        user={user}
+        forceVisible={FORCE_VISIBLE}
+        properties={properties}
+        propertiesMemo=""
+        teams={mockTeams}
+        teamsMemo=""
+      />,
+      {
+        properties: shuffle(properties), // randomized properties
+        contextWidth: breakpoints.tablet.maxWidth // set to mobile UI
+      }
+    );
 
-      // Click to score ftiler
-      const sortbutton = screen.queryByTestId('mobile-properties-sort-by');
-      await userEvent.click(sortbutton);
-      await userEvent.click(sortbutton);
-      await userEvent.click(sortbutton);
-    });
+    // Click to score ftiler
+    const sortbutton = screen.queryByTestId('mobile-properties-sort-by');
+    await userEvent.click(sortbutton);
+    await userEvent.click(sortbutton);
+    await userEvent.click(sortbutton);
 
     const propertyItems: Array<HTMLElement> = screen.queryAllByTestId(
       'property-last-inspection-date'
@@ -287,29 +285,27 @@ describe('Integration | Features | Properties', () => {
       }
     });
 
-    await act(async () => {
-      render(
-        <Properties
-          user={user}
-          forceVisible={FORCE_VISIBLE}
-          properties={properties}
-          propertiesMemo=""
-          teams={mockTeams}
-          teamsMemo=""
-        />,
-        {
-          properties: shuffle(properties), // randomized properties
-          contextWidth: breakpoints.tablet.maxWidth // set to mobile UI
-        }
-      );
+    render(
+      <Properties
+        user={user}
+        forceVisible={FORCE_VISIBLE}
+        properties={properties}
+        propertiesMemo=""
+        teams={mockTeams}
+        teamsMemo=""
+      />,
+      {
+        properties: shuffle(properties), // randomized properties
+        contextWidth: breakpoints.tablet.maxWidth // set to mobile UI
+      }
+    );
 
-      // Click to score ftiler
-      const sortbutton = screen.queryByTestId('mobile-properties-sort-by');
-      await userEvent.click(sortbutton);
-      await userEvent.click(sortbutton);
-      await userEvent.click(sortbutton);
-      await userEvent.click(sortbutton);
-    });
+    // Click to score ftiler
+    const sortbutton = screen.queryByTestId('mobile-properties-sort-by');
+    await userEvent.click(sortbutton);
+    await userEvent.click(sortbutton);
+    await userEvent.click(sortbutton);
+    await userEvent.click(sortbutton);
 
     const propertyItems: Array<HTMLElement> =
       screen.queryAllByTestId('property-score');

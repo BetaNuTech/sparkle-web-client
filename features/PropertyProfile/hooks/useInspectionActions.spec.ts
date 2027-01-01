@@ -1,6 +1,5 @@
 import sinon from 'sinon';
-import { renderHook } from '@testing-library/react-hooks';
-import { act } from 'react-dom/test-utils';
+import { act, renderHook } from '@testing-library/react';
 import useInspectionActions, {
   USER_NOTIFICATIONS
 } from './useInspectionActions';
@@ -32,20 +31,14 @@ describe('Unit | Features | Property Profile | Hooks | Use Delete Inspection', (
       .resolves();
     sinon.stub(errorReports, 'send').callsFake(() => true);
 
-    await new Promise((resolve) => {
-      let confirm = false;
-      renderHook(() => {
-        const {
-          queuedInspectionForDeletion,
-          queueInspectionForDelete,
-          confirmInspectionDelete
-        } = useInspectionActions(firestore, () => true, admin);
-        queueInspectionForDelete(target);
-        if (queuedInspectionForDeletion && !confirm) {
-          confirm = true;
-          confirmInspectionDelete().then(resolve);
-        }
-      });
+    const { result: hook } = renderHook(() =>
+      useInspectionActions(firestore, () => true, admin)
+    );
+    act(() => {
+      hook.current.queueInspectionForDelete(target);
+    });
+    await act(async () => {
+      await hook.current.confirmInspectionDelete();
     });
 
     const result = deleteRecord.firstCall || { args: [] };
@@ -65,20 +58,14 @@ describe('Unit | Features | Property Profile | Hooks | Use Delete Inspection', (
       .stub(globalNotification, 'send')
       .callsFake(() => true);
 
-    await new Promise((resolve) => {
-      let confirm = false;
-      renderHook(() => {
-        const {
-          queuedInspectionForDeletion,
-          queueInspectionForDelete,
-          confirmInspectionDelete
-        } = useInspectionActions(firestore, () => true, admin);
-        queueInspectionForDelete(target);
-        if (queuedInspectionForDeletion && !confirm) {
-          confirm = true;
-          confirmInspectionDelete().then(resolve);
-        }
-      });
+    const { result: hook } = renderHook(() =>
+      useInspectionActions(firestore, () => true, admin)
+    );
+    act(() => {
+      hook.current.queueInspectionForDelete(target);
+    });
+    await act(async () => {
+      await hook.current.confirmInspectionDelete();
     });
 
     const actual = globalNotificaion.called;
@@ -95,20 +82,14 @@ describe('Unit | Features | Property Profile | Hooks | Use Delete Inspection', (
     sinon.stub(inspectionFirestoreApi, 'deleteRecord').rejects();
     sinon.stub(errorReports, 'send').callsFake(() => true);
 
-    await new Promise((resolve) => {
-      let confirm = false;
-      renderHook(() => {
-        const {
-          queuedInspectionForDeletion,
-          queueInspectionForDelete,
-          confirmInspectionDelete
-        } = useInspectionActions(firestore, sendNotification, admin);
-        queueInspectionForDelete(target);
-        if (queuedInspectionForDeletion && !confirm) {
-          confirm = true;
-          confirmInspectionDelete().then(resolve).catch(resolve);
-        }
-      });
+    const { result: hook } = renderHook(() =>
+      useInspectionActions(firestore, sendNotification, admin)
+    );
+    act(() => {
+      hook.current.queueInspectionForDelete(target);
+    });
+    await act(async () => {
+      await hook.current.confirmInspectionDelete().catch(() => null);
     });
 
     const result = sendNotification.firstCall || { args: [] };
@@ -125,20 +106,14 @@ describe('Unit | Features | Property Profile | Hooks | Use Delete Inspection', (
     sinon.stub(inspectionFirestoreApi, 'deleteRecord').rejects();
     const sendError = sinon.stub(errorReports, 'send').callsFake(() => true);
 
-    await new Promise((resolve) => {
-      let confirm = false;
-      renderHook(() => {
-        const {
-          queuedInspectionForDeletion,
-          queueInspectionForDelete,
-          confirmInspectionDelete
-        } = useInspectionActions(firestore, () => true, admin);
-        queueInspectionForDelete(target);
-        if (queuedInspectionForDeletion && !confirm) {
-          confirm = true;
-          confirmInspectionDelete().then(resolve).catch(resolve);
-        }
-      });
+    const { result: hook } = renderHook(() =>
+      useInspectionActions(firestore, () => true, admin)
+    );
+    act(() => {
+      hook.current.queueInspectionForDelete(target);
+    });
+    await act(async () => {
+      await hook.current.confirmInspectionDelete().catch(() => null);
     });
 
     const actual = sendError.called;
@@ -197,6 +172,9 @@ describe('Unit | Features | Property Profile | Hooks | Use Delete Inspection', (
       await act(async () => {
         result.current.setQueueInspectionForMove(inspections[0]);
         await wait(100);
+      });
+      // eslint-disable-next-line
+      await act(async () => {
         result.current.confirmMoveInspection('property-1');
         await wait(100);
       });
@@ -225,6 +203,9 @@ describe('Unit | Features | Property Profile | Hooks | Use Delete Inspection', (
     await act(async () => {
       result.current.setQueueInspectionForUnitNumber(target);
       await wait(100);
+    });
+    // eslint-disable-next-line
+    await act(async () => {
       result.current.confirmUnitNumberUpdate('A12');
       await wait(100);
     });
@@ -250,6 +231,9 @@ describe('Unit | Features | Property Profile | Hooks | Use Delete Inspection', (
     await act(async () => {
       result.current.setQueueInspectionForUnitNumber(target);
       await wait(100);
+    });
+    // eslint-disable-next-line
+    await act(async () => {
       result.current.confirmUnitNumberUpdate('A12');
       await wait(100);
     });
@@ -298,6 +282,9 @@ describe('Unit | Features | Property Profile | Hooks | Use Delete Inspection', (
       await act(async () => {
         result.current.setQueueInspectionForUnitNumber(inspections[0]);
         await wait(100);
+      });
+      // eslint-disable-next-line
+      await act(async () => {
         result.current.confirmUnitNumberUpdate('A12');
         await wait(100);
       });

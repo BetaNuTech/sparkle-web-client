@@ -1,6 +1,5 @@
 import sinon from 'sinon';
-import { renderHook } from '@testing-library/react-hooks';
-import { act, waitFor } from '@testing-library/react';
+import { renderHook, act, waitFor } from '@testing-library/react';
 import useUnpublishedTemplateUpdates from './useUnpublishedTemplateUpdates';
 import inspectionTemplateModel from '../../../common/models/inspectionTemplate';
 import inspectionTemplateItemModel from '../../../common/models/inspectionTemplateItem';

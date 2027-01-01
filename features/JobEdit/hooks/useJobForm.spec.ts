@@ -1,6 +1,5 @@
 import sinon from 'sinon';
-import { act } from '@testing-library/react';
-import { renderHook } from '@testing-library/react-hooks';
+import { act, renderHook } from '@testing-library/react';
 import jobsApi from '../../../common/services/api/jobs';
 import { openImprovementJob } from '../../../__mocks__/jobs';
 
@@ -26,18 +25,18 @@ describe('Unit | Features | Job Edit | Hooks | Use Job Form', () => {
     // Creates spy for ajax method of jQuery lib
     const spyFunc = sinon.spy(jobsApi, 'createNewJob');
 
+    const { result: hook } = renderHook(() =>
+      useJobForm(
+        STUBBED_NOTIFICATIONS,
+        true,
+        triggerFormValidation,
+        getFormValues,
+        formState,
+        openImprovementJob
+      )
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useJobForm(
-          STUBBED_NOTIFICATIONS,
-          true,
-          triggerFormValidation,
-          getFormValues,
-          formState,
-          openImprovementJob
-        )
-      );
-      result.current.onSubmit('approved');
+      hook.current.onSubmit('approved');
     });
 
     const actual = spyFunc.called;
@@ -57,18 +56,18 @@ describe('Unit | Features | Job Edit | Hooks | Use Job Form', () => {
     // Creates spy for ajax method of jQuery lib
     const spyFunc = sinon.spy(jobsApi, 'updateJob');
 
+    const { result: hook } = renderHook(() =>
+      useJobForm(
+        STUBBED_NOTIFICATIONS,
+        false,
+        triggerFormValidation,
+        getFormValues,
+        formState,
+        openImprovementJob
+      )
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useJobForm(
-          STUBBED_NOTIFICATIONS,
-          false,
-          triggerFormValidation,
-          getFormValues,
-          formState,
-          openImprovementJob
-        )
-      );
-      result.current.onSubmit('approved');
+      hook.current.onSubmit('approved');
     });
 
     const actual = spyFunc.called;

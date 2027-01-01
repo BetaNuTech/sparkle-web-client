@@ -57,8 +57,8 @@ const JobBidCard: FunctionComponent<Props> = ({
           )}
         </h4>
         {jobState !== 'open' && (
-          <Link href={bidsLink}>
-            <a className={styles.jobNew__card__titleLink}>View All</a>
+          <Link href={bidsLink} className={styles.jobNew__card__titleLink}>
+            View All
           </Link>
         )}
       </div>
@@ -68,31 +68,27 @@ const JobBidCard: FunctionComponent<Props> = ({
             href={`/properties/${propertyId}/jobs/${jobId}/bids/${b.id}`}
             key={b.id}
           >
-            <a>
-              <div
-                className={clsx(
-                  styles.jobNew__card__pill,
-                  styles.jobNew__bid,
-                  '-mt'
-                )}
-                data-testid="bid-edit-card-pill"
-              >
-                <div className={styles.jobNew__bid__title}>
-                  <h5 className={styles.jobNew__card__pill__title}>
-                    {b.vendor}
-                  </h5>
-                  <span
-                    className={clsx(
-                      styles.jobNew__bid__status,
-                      textColors[bidsConfig.stateColors[b.state]]
-                    )}
-                  >
-                    {utilString.titleize(b.state)}
-                  </span>
-                </div>
-                <span className={styles.jobNew__bid__link}>View Bid</span>
+            <div
+              className={clsx(
+                styles.jobNew__card__pill,
+                styles.jobNew__bid,
+                '-mt'
+              )}
+              data-testid="bid-edit-card-pill"
+            >
+              <div className={styles.jobNew__bid__title}>
+                <h5 className={styles.jobNew__card__pill__title}>{b.vendor}</h5>
+                <span
+                  className={clsx(
+                    styles.jobNew__bid__status,
+                    textColors[bidsConfig.stateColors[b.state]]
+                  )}
+                >
+                  {utilString.titleize(b.state)}
+                </span>
               </div>
-            </a>
+              <span className={styles.jobNew__bid__link}>View Bid</span>
+            </div>
           </Link>
         ))
       ) : (
@@ -119,19 +115,18 @@ const JobBidCard: FunctionComponent<Props> = ({
               </p>
             </>
           ) : (
-            <Link href={`/properties/${propertyId}/jobs/${jobId}/bids/new`}>
-              <a
-                className={clsx(
-                  styles.button__submit,
-                  isMobile && styles.button__fullwidth
-                )}
-                data-testid="add-bid-card-btn"
-              >
-                Add First Bid{' '}
-                <span>
-                  <AddIcon />
-                </span>
-              </a>
+            <Link
+              href={`/properties/${propertyId}/jobs/${jobId}/bids/new`}
+              className={clsx(
+                styles.button__submit,
+                isMobile && styles.button__fullwidth
+              )}
+              data-testid="add-bid-card-btn"
+            >
+              Add First Bid{' '}
+              <span>
+                <AddIcon />
+              </span>
             </Link>
           )}
         </div>

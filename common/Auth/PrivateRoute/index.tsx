@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '../Provider';
 import features from '../../../config/features';
 import winLocation from '../../utils/winLocation';
+import getRequestedHref from '../../utils/requestedHref';
 
 // Routes that render without a session.
 //
@@ -63,8 +64,10 @@ const PrivateRoute = ({ children, fallback }) => {
     if (isAuthenticated && isLoginPage(router)) {
       // redirect if user already authenticated
       // with full page referesh
-      // to load all session related data
-      winLocation.setHref('/properties');
+      // to load all session related data.
+      // The login form redirects too, and either may run
+      // last, so both must agree on where to go
+      winLocation.setHref(getRequestedHref(router) || '/properties');
     }
   }, [isAuthenticated, router.pathname, isLoading]); // eslint-disable-line
 

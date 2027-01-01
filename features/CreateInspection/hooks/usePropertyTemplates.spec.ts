@@ -1,5 +1,5 @@
 import sinon from 'sinon';
-import { renderHook } from '@testing-library/react-hooks';
+import { renderHook } from '@testing-library/react';
 import usePropertyTemplates from './usePropertyTemplates';
 import templatesApi from '../../../common/services/firestore/templates';
 

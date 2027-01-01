@@ -1,5 +1,5 @@
-import firebase from 'firebase/app';
-import { useFirestoreDocData } from 'reactfire';
+import firebase from 'firebase/compat/app';
+import { useFirestoreDocData } from '../../utils/firebaseHooks';
 import fbCollections from '../../../config/collections';
 import SlackIntegrationModel from '../../models/slackIntegration';
 

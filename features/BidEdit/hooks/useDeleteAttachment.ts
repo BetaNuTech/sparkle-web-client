@@ -1,4 +1,4 @@
-import firebase from 'firebase/app';
+import firebase from 'firebase/compat/app';
 import { useState } from 'react';
 import attachmentModel from '../../../common/models/attachment';
 import storage from '../../../common/services/storage';

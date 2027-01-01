@@ -32,40 +32,39 @@ const ListItem: FunctionComponent<ListItemProps> = ({
       ref={ref}
     >
       {isVisible ? (
-        <Link href={`/properties/${propertyId}/jobs/${job.id}/bids/${bid.id}`}>
-          <a className={parentStyles.propertyJobBids__gridRow__link}>
-            <div
-              className={parentStyles.propertyJobBids__gridRow__column}
-              data-testid="grid-row-bid-title"
+        <Link
+          href={`/properties/${propertyId}/jobs/${job.id}/bids/${bid.id}`}
+          className={parentStyles.propertyJobBids__gridRow__link}
+        >
+          <div
+            className={parentStyles.propertyJobBids__gridRow__column}
+            data-testid="grid-row-bid-title"
+          >
+            {bid.vendor}
+          </div>
+          <div
+            className={parentStyles.propertyJobBids__gridRow__column}
+            data-testid="grid-row-bid-starat"
+          >
+            {bid.startAt ? utilDate.toUserDateDisplay(bid.startAt) : '-'}
+          </div>
+          <div
+            className={parentStyles.propertyJobBids__gridRow__column}
+            data-testid="grid-row-bid-completeat"
+          >
+            {bid.completeAt ? utilDate.toUserDateDisplay(bid.completeAt) : '-'}
+          </div>
+          <div
+            className={parentStyles.propertyJobBids__gridRow__column}
+            data-testid="grid-row-bid-range-cell"
+          >
+            <span
+              className={clsx(parentStyles.propertyJobBids__gridRow__type)}
+              data-testid="grid-row-bid-range"
             >
-              {bid.vendor}
-            </div>
-            <div
-              className={parentStyles.propertyJobBids__gridRow__column}
-              data-testid="grid-row-bid-starat"
-            >
-              {bid.startAt ? utilDate.toUserDateDisplay(bid.startAt) : '-'}
-            </div>
-            <div
-              className={parentStyles.propertyJobBids__gridRow__column}
-              data-testid="grid-row-bid-completeat"
-            >
-              {bid.completeAt
-                ? utilDate.toUserDateDisplay(bid.completeAt)
-                : '-'}
-            </div>
-            <div
-              className={parentStyles.propertyJobBids__gridRow__column}
-              data-testid="grid-row-bid-range-cell"
-            >
-              <span
-                className={clsx(parentStyles.propertyJobBids__gridRow__type)}
-                data-testid="grid-row-bid-range"
-              >
-                {`$ ${bidRange}`}
-              </span>
-            </div>
-          </a>
+              {`$ ${bidRange}`}
+            </span>
+          </div>
         </Link>
       ) : null}
     </li>

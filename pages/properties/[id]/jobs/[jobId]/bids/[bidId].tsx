@@ -1,7 +1,10 @@
-import 'firebase/firestore';
+import 'firebase/compat/firestore';
 import { ReactElement } from 'react';
 import Router, { useRouter } from 'next/router';
-import { useUser, useFirestore } from 'reactfire';
+import {
+  useUser,
+  useFirestore
+} from '../../../../../../common/utils/firebaseHooks';
 import useProperty from '../../../../../../common/hooks/useProperty';
 import useJob from '../../../../../../common/hooks/useJob';
 import useJobBids from '../../../../../../common/hooks/useJobBids';

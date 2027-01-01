@@ -1,7 +1,7 @@
-import 'firebase/firestore';
+import 'firebase/compat/firestore';
 import { ReactElement } from 'react';
 import { useRouter } from 'next/router';
-import { useUser, useFirestore } from 'reactfire';
+import { useUser, useFirestore } from '../../../../common/utils/firebaseHooks';
 import useProperty from '../../../../common/hooks/useProperty';
 import { MainLayout } from '../../../../common/MainLayout';
 import LoadingHud from '../../../../common/LoadingHud';

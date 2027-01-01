@@ -1,5 +1,5 @@
 import sinon from 'sinon';
-import { renderHook } from '@testing-library/react-hooks';
+import { renderHook } from '@testing-library/react';
 import useTeams from './useTeams';
 import teamsApi from '../../../common/services/firestore/teams';
 import {

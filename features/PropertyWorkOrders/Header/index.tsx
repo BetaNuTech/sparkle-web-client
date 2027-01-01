@@ -79,11 +79,12 @@ const Header: FunctionComponent<Props> = ({
   // Mobile Header actions buttons
   const mobileHeaderLeft = (headStyle) => (
     <>
-      <Link href={`/properties/${property.id}`}>
-        <a className={headStyle.header__back}>
-          <ChevronIcon />
-          Property
-        </a>
+      <Link
+        href={`/properties/${property.id}`}
+        className={headStyle.header__back}
+      >
+        <ChevronIcon />
+        Property
       </Link>
     </>
   );
@@ -101,13 +102,12 @@ const Header: FunctionComponent<Props> = ({
         <FolderIcon />
       </button>
       {canCreate && (
-        <Link href={createLink}>
-          <a
-            className={headStyle.header__button}
-            data-testid="work-order-create-link"
-          >
-            <AddIcon />
-          </a>
+        <Link
+          href={createLink}
+          className={headStyle.header__button}
+          data-testid="work-order-create-link"
+        >
+          <AddIcon />
         </Link>
       )}
     </>
@@ -116,8 +116,11 @@ const Header: FunctionComponent<Props> = ({
   const BreadCrumbs = () => (
     <>
       <div className={styles.header__breadcrumbs}>
-        <Link href={`/properties/${property.id}`}>
-          <a className={styles.header__link}>{property.name}</a>
+        <Link
+          href={`/properties/${property.id}`}
+          className={styles.header__link}
+        >
+          {property.name}
         </Link>
       </div>
       <div className={styles.header__title}>
@@ -168,13 +171,12 @@ const Header: FunctionComponent<Props> = ({
           right={
             <>
               {canCreate && (
-                <Link href={createLink}>
-                  <a
-                    className={clsx(styles.header__create, '-mr')}
-                    data-testid="work-order-create-link"
-                  >
-                    Create Work Order
-                  </a>
+                <Link
+                  href={createLink}
+                  className={clsx(styles.header__create, '-mr')}
+                  data-testid="work-order-create-link"
+                >
+                  Create Work Order
                 </Link>
               )}
               <SortDropdown

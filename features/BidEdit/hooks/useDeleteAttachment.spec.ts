@@ -1,6 +1,5 @@
 import sinon from 'sinon';
-import { renderHook } from '@testing-library/react-hooks';
-import { act, waitFor } from '@testing-library/react';
+import { renderHook, act, waitFor } from '@testing-library/react';
 import { photoAttachment } from '../../../__mocks__/attachments';
 import errorReports from '../../../common/services/api/errorReports';
 import bidsDb from '../../../common/services/firestore/bids';

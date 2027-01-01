@@ -274,12 +274,10 @@ describe('Integration | Features | Bid Edit', () => {
     sinon.stub(storageApi, 'deleteFile').throws(Error('fail'));
     const sendReport = sinon.stub(errorReports, 'send').resolves(true);
 
-    await act(async () => {
-      const [btnDelete] = screen.getAllByTestId('button-delete-attachment');
-      await userEvent.click(btnDelete);
-      const btnConfirm = screen.getByTestId('btn-confirm-delete-attachment');
-      await userEvent.click(btnConfirm);
-    });
+    const [btnDelete] = screen.getAllByTestId('button-delete-attachment');
+    await userEvent.click(btnDelete);
+    const btnConfirm = screen.getByTestId('btn-confirm-delete-attachment');
+    await userEvent.click(btnConfirm);
 
     await waitFor(() => sendReport.called);
 
@@ -310,12 +308,10 @@ describe('Integration | Features | Bid Edit', () => {
     sinon.stub(bidsApi, 'removeBidAttachment').rejects(Error('oops'));
     const sendReport = sinon.stub(errorReports, 'send').resolves(true);
 
-    await act(async () => {
-      const [btnDelete] = screen.getAllByTestId('button-delete-attachment');
-      await userEvent.click(btnDelete);
-      const btnConfirm = screen.getByTestId('btn-confirm-delete-attachment');
-      await userEvent.click(btnConfirm);
-    });
+    const [btnDelete] = screen.getAllByTestId('button-delete-attachment');
+    await userEvent.click(btnDelete);
+    const btnConfirm = screen.getByTestId('btn-confirm-delete-attachment');
+    await userEvent.click(btnConfirm);
 
     await waitFor(() => sendReport.called);
 

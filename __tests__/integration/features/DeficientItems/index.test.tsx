@@ -2,7 +2,6 @@ import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import sinon from 'sinon';
 import moment from 'moment';
-import { act } from 'react-dom/test-utils';
 import createDeficientItem from '../../../helpers/createDeficientItem';
 import { admin } from '../../../../__mocks__/users';
 import { fullProperty } from '../../../../__mocks__/properties';
@@ -20,7 +19,13 @@ describe('Unit | features | Deficient Items', () => {
 
   it('should request 2 items for transition to pending', async () => {
     // Stub update
-    const update = sinon.stub(deficientItemsApi, 'update').resolves();
+    // Copies what is sent, as the updates are cleared in place once saved
+    let published = [];
+    const update = sinon
+      .stub(deficientItemsApi, 'update')
+      .callsFake(async (...args) => {
+        published = deepClone(args);
+      });
 
     const expected = {
       currentPlanToFix: 'plan to fix',
@@ -69,34 +74,28 @@ describe('Unit | features | Deficient Items', () => {
     fireEvent.click(moveToEl[0]);
     await waitFor(() => screen.queryByTestId('bulk-update-modal'));
 
-    act(() => {
-      const planToFixEl = screen.queryByTestId('item-plan-to-fix-textarea');
-      const responsibilityGroupEl = screen.queryByTestId(
-        'item-responsibility-group-select'
-      );
-      const dueDateEl = screen.queryByTestId('item-due-date-input');
-      fireEvent.change(planToFixEl, {
-        target: { value: expected.currentPlanToFix }
-      });
-      fireEvent.change(responsibilityGroupEl, {
-        target: { value: expected.currentResponsibilityGroup }
-      });
-      fireEvent.change(dueDateEl, { target: { value: validDate } });
+    const planToFixEl = screen.queryByTestId('item-plan-to-fix-textarea');
+    const responsibilityGroupEl = screen.queryByTestId(
+      'item-responsibility-group-select'
+    );
+    const dueDateEl = screen.queryByTestId('item-due-date-input');
+    fireEvent.change(planToFixEl, {
+      target: { value: expected.currentPlanToFix }
     });
+    fireEvent.change(responsibilityGroupEl, {
+      target: { value: expected.currentResponsibilityGroup }
+    });
+    fireEvent.change(dueDateEl, { target: { value: validDate } });
 
     const updatePendingAction = screen.queryAllByTestId(
       'action-update-pending'
     )[0];
     expect(updatePendingAction).toBeTruthy();
 
-    let actual = null;
-    let actualIds = null;
-    await act(async () => {
-      userEvent.click(updatePendingAction);
-      await waitFor(() => update.called);
-      actual = deepClone(update.getCall(0).args[1]); // copy published state
-      actualIds = deepClone(update.getCall(0).args[0]); // copy published state
-    });
+    userEvent.click(updatePendingAction);
+    await waitFor(() => expect(update.called).toEqual(true));
+    const [, actual] = published;
+    const [actualIds] = published;
 
     expect(actual).toMatchObject(expected);
     expect(actualIds).toMatchObject(expectedIds);
@@ -104,7 +103,13 @@ describe('Unit | features | Deficient Items', () => {
 
   it('should request 2 items for transition to deferred', async () => {
     // Stub update
-    const update = sinon.stub(deficientItemsApi, 'update').resolves();
+    // Copies what is sent, as the updates are cleared in place once saved
+    let published = [];
+    const update = sinon
+      .stub(deficientItemsApi, 'update')
+      .callsFake(async (...args) => {
+        published = deepClone(args);
+      });
 
     const expected = {
       currentDeferredDate: moment(validDate).unix(),
@@ -151,24 +156,18 @@ describe('Unit | features | Deficient Items', () => {
     fireEvent.click(moveToEl[1]);
     await waitFor(() => screen.queryByTestId('bulk-update-modal'));
 
-    act(() => {
-      const deferredDateEl = screen.queryByTestId('item-deferred-date-input');
-      fireEvent.change(deferredDateEl, { target: { value: validDate } });
-    });
+    const deferredDateEl = screen.queryByTestId('item-deferred-date-input');
+    fireEvent.change(deferredDateEl, { target: { value: validDate } });
 
     const completeDeferAction = screen.queryAllByTestId(
       'action-complete-defer'
     )[0];
     expect(completeDeferAction).toBeTruthy();
 
-    let actual = null;
-    let actualIds = null;
-    await act(async () => {
-      userEvent.click(completeDeferAction);
-      await waitFor(() => update.called);
-      actual = deepClone(update.getCall(0).args[1]); // copy published state
-      actualIds = deepClone(update.getCall(0).args[0]); // copy published state
-    });
+    userEvent.click(completeDeferAction);
+    await waitFor(() => expect(update.called).toEqual(true));
+    const [, actual] = published;
+    const [actualIds] = published;
 
     expect(actual).toMatchObject(expected);
     expect(actualIds).toMatchObject(expectedIds);
@@ -176,7 +175,13 @@ describe('Unit | features | Deficient Items', () => {
 
   it('should request 2 items for transition to go-back', async () => {
     // Stub update
-    const update = sinon.stub(deficientItemsApi, 'update').resolves();
+    // Copies what is sent, as the updates are cleared in place once saved
+    let published = [];
+    const update = sinon
+      .stub(deficientItemsApi, 'update')
+      .callsFake(async (...args) => {
+        published = deepClone(args);
+      });
 
     const expected = {
       state: 'go-back'
@@ -225,15 +230,11 @@ describe('Unit | features | Deficient Items', () => {
     const goBackAction = screen.queryAllByTestId('action-go-back')[0];
     expect(goBackAction).toBeTruthy();
 
-    let actual = null;
-    let actualIds = null;
-    await act(async () => {
-      userEvent.click(goBackAction);
-      await waitFor(() => update.called);
-      actual = deepClone(update.getCall(0).args[1]); // copy published state
-      actualIds = deepClone(update.getCall(0).args[0]); // copy published state
-      await wait(300);
-    });
+    userEvent.click(goBackAction);
+    await waitFor(() => expect(update.called).toEqual(true));
+    const [, actual] = published;
+    const [actualIds] = published;
+    await wait(300);
 
     expect(actual).toMatchObject(expected);
     expect(actualIds).toMatchObject(expectedIds);
@@ -241,7 +242,13 @@ describe('Unit | features | Deficient Items', () => {
 
   it('should request 2 items for transition to closed', async () => {
     // Stub update
-    const update = sinon.stub(deficientItemsApi, 'update').resolves();
+    // Copies what is sent, as the updates are cleared in place once saved
+    let published = [];
+    const update = sinon
+      .stub(deficientItemsApi, 'update')
+      .callsFake(async (...args) => {
+        published = deepClone(args);
+      });
 
     const expected = {
       state: 'closed'
@@ -290,15 +297,11 @@ describe('Unit | features | Deficient Items', () => {
     const closeAction = screen.queryAllByTestId('action-close')[0];
     expect(closeAction).toBeTruthy();
 
-    let actual = null;
-    let actualIds = null;
-    await act(async () => {
-      userEvent.click(closeAction);
-      await waitFor(() => update.called);
-      actual = deepClone(update.getCall(0).args[1]); // copy published state
-      actualIds = deepClone(update.getCall(0).args[0]); // copy published state
-      await wait(300);
-    });
+    userEvent.click(closeAction);
+    await waitFor(() => expect(update.called).toEqual(true));
+    const [, actual] = published;
+    const [actualIds] = published;
+    await wait(300);
 
     expect(actual).toMatchObject(expected);
     expect(actualIds).toMatchObject(expectedIds);
@@ -306,7 +309,13 @@ describe('Unit | features | Deficient Items', () => {
 
   it('should request 2 items for transition to closed as duplicate', async () => {
     // Stub update
-    const update = sinon.stub(deficientItemsApi, 'update').resolves();
+    // Copies what is sent, as the updates are cleared in place once saved
+    let published = [];
+    const update = sinon
+      .stub(deficientItemsApi, 'update')
+      .callsFake(async (...args) => {
+        published = deepClone(args);
+      });
 
     const expected = {
       state: 'closed',
@@ -356,15 +365,11 @@ describe('Unit | features | Deficient Items', () => {
     const duplicateAction = screen.queryAllByTestId('action-duplicate')[0];
     expect(duplicateAction).toBeTruthy();
 
-    let actual = null;
-    let actualIds = null;
-    await act(async () => {
-      userEvent.click(duplicateAction);
-      await waitFor(() => update.called);
-      actual = deepClone(update.getCall(0).args[1]); // copy published state
-      actualIds = deepClone(update.getCall(0).args[0]); // copy published state
-      await wait(300);
-    });
+    userEvent.click(duplicateAction);
+    await waitFor(() => expect(update.called).toEqual(true));
+    const [, actual] = published;
+    const [actualIds] = published;
+    await wait(300);
 
     expect(actual).toMatchObject(expected);
     expect(actualIds).toMatchObject(expectedIds);
@@ -372,7 +377,13 @@ describe('Unit | features | Deficient Items', () => {
 
   it('should request 2 items for transition to incomplete', async () => {
     // Stub update
-    const update = sinon.stub(deficientItemsApi, 'update').resolves();
+    // Copies what is sent, as the updates are cleared in place once saved
+    let published = [];
+    const update = sinon
+      .stub(deficientItemsApi, 'update')
+      .callsFake(async (...args) => {
+        published = deepClone(args);
+      });
 
     const expected = {
       state: 'incomplete',
@@ -419,13 +430,11 @@ describe('Unit | features | Deficient Items', () => {
     fireEvent.click(moveToEl[0]);
     await waitFor(() => screen.queryByTestId('bulk-update-modal'));
 
-    act(() => {
-      const reasonIncompleteEl = screen.queryByTestId(
-        'item-reason-incomplete-textarea'
-      );
-      fireEvent.change(reasonIncompleteEl, {
-        target: { value: expected.currentReasonIncomplete }
-      });
+    const reasonIncompleteEl = screen.queryByTestId(
+      'item-reason-incomplete-textarea'
+    );
+    fireEvent.change(reasonIncompleteEl, {
+      target: { value: expected.currentReasonIncomplete }
     });
 
     const updateIncompleteAction = screen.queryAllByTestId(
@@ -433,14 +442,11 @@ describe('Unit | features | Deficient Items', () => {
     )[0];
     expect(updateIncompleteAction).toBeTruthy();
 
-    let actual = null;
-    let actualIds = null;
-    await act(async () => {
-      userEvent.click(updateIncompleteAction);
-      await waitFor(() => update.called);
-      actual = deepClone(update.getCall(0).args[1]); // copy published state
-      actualIds = deepClone(update.getCall(0).args[0]); // copy published state
-    });
+    userEvent.click(updateIncompleteAction);
+    await waitFor(() => expect(update.called).toEqual(true));
+    const [, actual] = published;
+    const [actualIds] = published;
+
     // await wait(300);
     expect(actual).toMatchObject(expected);
     expect(actualIds).toMatchObject(expectedIds);
@@ -448,7 +454,13 @@ describe('Unit | features | Deficient Items', () => {
 
   it('should request 2 items to update with progress note', async () => {
     // Stub update
-    const update = sinon.stub(deficientItemsApi, 'update').resolves();
+    // Copies what is sent, as the updates are cleared in place once saved
+    let published = [];
+    const update = sinon
+      .stub(deficientItemsApi, 'update')
+      .callsFake(async (...args) => {
+        published = deepClone(args);
+      });
 
     const expected = {
       progressNote: 'progress note'
@@ -494,13 +506,9 @@ describe('Unit | features | Deficient Items', () => {
     fireEvent.click(moveToEl[0]);
     await waitFor(() => screen.queryByTestId('bulk-update-modal'));
 
-    act(() => {
-      const progressNoteEl = screen.queryByTestId(
-        'item-progress-note-textarea'
-      );
-      fireEvent.change(progressNoteEl, {
-        target: { value: expected.progressNote }
-      });
+    const progressNoteEl = screen.queryByTestId('item-progress-note-textarea');
+    fireEvent.change(progressNoteEl, {
+      target: { value: expected.progressNote }
     });
 
     const addProgressNoteAction = screen.queryAllByTestId(
@@ -508,15 +516,12 @@ describe('Unit | features | Deficient Items', () => {
     )[0];
     expect(addProgressNoteAction).toBeTruthy();
 
-    let actual = null;
-    let actualIds = null;
-    await act(async () => {
-      userEvent.click(addProgressNoteAction);
-      await waitFor(() => update.called);
-      actual = deepClone(update.getCall(0).args[1]); // copy published state
-      actualIds = deepClone(update.getCall(0).args[0]); // copy published state
-      await wait(300);
-    });
+    userEvent.click(addProgressNoteAction);
+    await waitFor(() => expect(update.called).toEqual(true));
+    const [, actual] = published;
+    const [actualIds] = published;
+    await wait(300);
+
     // await wait(300);
     expect(actual).toMatchObject(expected);
     expect(actualIds).toMatchObject(expectedIds);

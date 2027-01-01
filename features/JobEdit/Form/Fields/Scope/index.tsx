@@ -23,7 +23,7 @@ interface Props {
 }
 
 const Scope = forwardRef<
-  HTMLInputElement,
+  HTMLTextAreaElement,
   Props & ReturnType<UseFormRegister<any>>
 >(
   (

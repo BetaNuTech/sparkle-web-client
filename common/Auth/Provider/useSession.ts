@@ -19,6 +19,10 @@ export default function useSession(firebase): SessionResult {
     if (user) {
       setIsAuthenticated(true);
       if (user.uid) setUserId(user.uid);
+    } else {
+      // Signed out, perhaps from another tab
+      setIsAuthenticated(false);
+      setUserId('');
     }
 
     setIsLoading(false);
