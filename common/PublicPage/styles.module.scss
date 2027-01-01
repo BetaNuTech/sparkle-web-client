@@ -7,8 +7,12 @@
 // The explicit background matters: nothing else paints one on these routes, and
 // a transparent page inherits the browser canvas, which renders dark text on
 // black for anyone whose browser is in dark mode.
+//
+// The app's root element is as tall as the window and hides whatever doesn't
+// fit, so this page has to do its own scrolling.
 .page {
-  min-height: 100vh;
+  height: 100%;
+  overflow-y: auto;
   background-color: $white;
 }
 
