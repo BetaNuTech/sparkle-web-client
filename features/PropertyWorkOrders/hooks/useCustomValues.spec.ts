@@ -1,6 +1,5 @@
 import sinon from 'sinon';
-import { act, waitFor } from '@testing-library/react';
-import { renderHook } from '@testing-library/react-hooks';
+import { act, waitFor, renderHook } from '@testing-library/react';
 import useCustomValues, { EMPTY_CUSTOM_VALUES } from './useCustomValues';
 import yardiApi from '../../../common/services/api/yardi';
 import errorReports from '../../../common/services/api/errorReports';

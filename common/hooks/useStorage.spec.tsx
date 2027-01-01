@@ -6,9 +6,9 @@ import {
   act,
   render,
   screen,
-  waitFor
+  waitFor,
+  renderHook
 } from '@testing-library/react';
-import { renderHook } from '@testing-library/react-hooks';
 import useStorage from './useStorage';
 import storageApi from '../services/storage';
 
@@ -52,20 +52,19 @@ describe('Unit | Common | Hooks | Use Storage', () => {
 
     render(<Test />);
 
-    act(() => {
-      const input = screen.getByTestId('input');
-      fireEvent.change(input, {
-        target: {
-          files: [new File(['(⌐□_□)'], 'test.png', { type: 'image/png' })]
-        }
-      });
+    const input = screen.getByTestId('input');
+    fireEvent.change(input, {
+      target: {
+        files: [new File(['(⌐□_□)'], 'test.png', { type: 'image/png' })]
+      }
     });
 
-    await waitFor(() => called);
-
-    const result = screen.getByTestId('result');
-    const actual = result.textContent;
-    expect(actual).toEqual(expected);
+    await waitFor(() => {
+      const result = screen.getByTestId('result');
+      const actual = result.textContent;
+      expect(actual).toEqual(expected);
+    });
+    expect(called).toEqual(true);
   });
 
   test('should resolve a file URL', async () => {
@@ -91,11 +90,12 @@ describe('Unit | Common | Hooks | Use Storage', () => {
       });
     });
 
-    await waitFor(() => called);
-
-    const result = screen.getByTestId('result');
-    const actual = result.textContent;
-    expect(actual).toEqual(expected);
+    await waitFor(() => {
+      const result = screen.getByTestId('result');
+      const actual = result.textContent;
+      expect(actual).toEqual(expected);
+    });
+    expect(called).toEqual(true);
   });
 
   test('should resolve a file URL', async () => {

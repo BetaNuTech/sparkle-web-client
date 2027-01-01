@@ -57,10 +57,8 @@ const MobileLayout: FunctionComponent<Props> = ({
   const mobileHeaderActions = (headStyle) => (
     <>
       {['open', 'complete'].includes(job.state) ? null : (
-        <Link href={newBidLink}>
-          <a className={clsx(headStyle.header__button)}>
-            <AddIcon />
-          </a>
+        <Link href={newBidLink} className={clsx(headStyle.header__button)}>
+          <AddIcon />
         </Link>
       )}
     </>
@@ -78,14 +76,18 @@ const MobileLayout: FunctionComponent<Props> = ({
       <div className={styles.header__info__main}>
         <div className={styles.header__info__main__top}>
           <nav className={styles.header__info__breadcrumb}>
-            <Link href={propertyLink}>
-              <a
-                className={styles.header__info__breadcrumb__text}
-              >{`${property.name}`}</a>
+            <Link
+              href={propertyLink}
+              className={styles.header__info__breadcrumb__text}
+            >
+              {`${property.name}`}
             </Link>
             <span>&nbsp;&nbsp;/&nbsp;&nbsp;</span>
-            <Link href={jobListLink}>
-              <a className={styles.header__info__breadcrumb__text}>Jobs</a>
+            <Link
+              href={jobListLink}
+              className={styles.header__info__breadcrumb__text}
+            >
+              Jobs
             </Link>
             <span className={styles.header__info__breadcrumb}>
               &nbsp;&nbsp;/&nbsp;&nbsp;Bids
@@ -117,8 +119,8 @@ const MobileLayout: FunctionComponent<Props> = ({
           )}
         >
           <h1 className={styles.header__info__title}>{job.title}</h1>
-          <Link href={jobEditLink}>
-            <a className={styles.header__info__link}>View Job</a>
+          <Link href={jobEditLink} className={styles.header__info__link}>
+            View Job
           </Link>
         </div>
       </div>
@@ -139,93 +141,86 @@ const MobileLayout: FunctionComponent<Props> = ({
           <div className={sectionStyle.bidList__record}>
             <Link
               href={`/properties/${propertyId}/jobs/${job.id}/bids/${approvedCompletedBid.id}`}
+              className={clsx(sectionStyle['bidList__record__link--selected'])}
             >
-              <a
-                className={clsx(
-                  sectionStyle['bidList__record__link--selected']
-                )}
-              >
-                <div className={clsx(sectionStyle.bidList__record__link)}>
-                  <div>
-                    <h3
-                      className={sectionStyle.bidList__record__title}
-                      data-testid="mobile-row-bid-title"
-                    >
-                      {approvedCompletedBid.vendor}
-                    </h3>
-                    {approvedCompletedBid.startAt > 0 && (
-                      <div>
-                        <strong className="-c-black">Start:</strong>{' '}
-                        <span
-                          className="-c-gray-light"
-                          data-testid="mobile-row-bid-starat"
-                        >
-                          {utilDate.toUserDateDisplay(
-                            approvedCompletedBid.startAt
-                          )}
-                        </span>
-                      </div>
-                    )}
-                    {approvedCompletedBid.completeAt > 0 && (
-                      <div data-testid="bid-completed-time">
-                        <strong className="-c-black">Complete:</strong>{' '}
-                        <span
-                          className="-c-gray-light"
-                          data-testid="mobile-row-bid-completeat"
-                        >
-                          {utilDate.toUserDateDisplay(
-                            approvedCompletedBid.completeAt
-                          )}
-                        </span>
-                      </div>
-                    )}
+              <div className={clsx(sectionStyle.bidList__record__link)}>
+                <div>
+                  <h3
+                    className={sectionStyle.bidList__record__title}
+                    data-testid="mobile-row-bid-title"
+                  >
+                    {approvedCompletedBid.vendor}
+                  </h3>
+                  {approvedCompletedBid.startAt > 0 && (
                     <div>
-                      <strong className="-c-black">Scope:</strong>{' '}
+                      <strong className="-c-black">Start:</strong>{' '}
                       <span
                         className="-c-gray-light"
-                        data-testid="mobile-row-bid-scope"
+                        data-testid="mobile-row-bid-starat"
                       >
-                        {utilString.titleize(approvedCompletedBid.scope)}
+                        {utilDate.toUserDateDisplay(
+                          approvedCompletedBid.startAt
+                        )}
                       </span>
                     </div>
-                  </div>
+                  )}
+                  {approvedCompletedBid.completeAt > 0 && (
+                    <div data-testid="bid-completed-time">
+                      <strong className="-c-black">Complete:</strong>{' '}
+                      <span
+                        className="-c-gray-light"
+                        data-testid="mobile-row-bid-completeat"
+                      >
+                        {utilDate.toUserDateDisplay(
+                          approvedCompletedBid.completeAt
+                        )}
+                      </span>
+                    </div>
+                  )}
                   <div>
+                    <strong className="-c-black">Scope:</strong>{' '}
                     <span
-                      className={clsx(sectionStyle.bidList__record__range)}
-                      data-testid="mobile-row-bid-range"
+                      className="-c-gray-light"
+                      data-testid="mobile-row-bid-scope"
                     >
-                      {`$ ${bidRange}`}
+                      {utilString.titleize(approvedCompletedBid.scope)}
                     </span>
                   </div>
                 </div>
-
-                {(approvedCompletedBid.vendorW9 ||
-                  approvedCompletedBid.vendorInsurance ||
-                  approvedCompletedBid.vendorLicense) && (
-                  <div
-                    className={sectionStyle['bidList__selected--complaince']}
+                <div>
+                  <span
+                    className={clsx(sectionStyle.bidList__record__range)}
+                    data-testid="mobile-row-bid-range"
                   >
-                    {approvedCompletedBid.vendorW9 && (
-                      <label data-testid="bid-complaince-w9-approved">
-                        <CheckmarkSimpleIcon />
-                        <span>W9 Approved</span>
-                      </label>
-                    )}
-                    {approvedCompletedBid.vendorInsurance && (
-                      <label data-testid="bid-complaince-insurance-approved">
-                        <CheckmarkSimpleIcon />
-                        <span>Insurance Approved</span>
-                      </label>
-                    )}
-                    {approvedCompletedBid.vendorLicense && (
-                      <label data-testid="bid-complaince-license-approved">
-                        <CheckmarkSimpleIcon />
-                        <span>License Approved</span>
-                      </label>
-                    )}
-                  </div>
-                )}
-              </a>
+                    {`$ ${bidRange}`}
+                  </span>
+                </div>
+              </div>
+
+              {(approvedCompletedBid.vendorW9 ||
+                approvedCompletedBid.vendorInsurance ||
+                approvedCompletedBid.vendorLicense) && (
+                <div className={sectionStyle['bidList__selected--complaince']}>
+                  {approvedCompletedBid.vendorW9 && (
+                    <label data-testid="bid-complaince-w9-approved">
+                      <CheckmarkSimpleIcon />
+                      <span>W9 Approved</span>
+                    </label>
+                  )}
+                  {approvedCompletedBid.vendorInsurance && (
+                    <label data-testid="bid-complaince-insurance-approved">
+                      <CheckmarkSimpleIcon />
+                      <span>Insurance Approved</span>
+                    </label>
+                  )}
+                  {approvedCompletedBid.vendorLicense && (
+                    <label data-testid="bid-complaince-license-approved">
+                      <CheckmarkSimpleIcon />
+                      <span>License Approved</span>
+                    </label>
+                  )}
+                </div>
+              )}
             </Link>
           </div>
         </div>

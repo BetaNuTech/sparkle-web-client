@@ -1,7 +1,6 @@
 import sinon from 'sinon';
 import Router from 'next/router';
-import { act, waitFor } from '@testing-library/react';
-import { renderHook } from '@testing-library/react-hooks';
+import { act, waitFor, renderHook } from '@testing-library/react';
 import useWorkOrders from './useWorkOrders';
 import yardiApi, { WorkOrderFilters } from '../../../common/services/api/yardi';
 import errorReports from '../../../common/services/api/errorReports';
@@ -64,7 +63,7 @@ describe('Unit | Features | Property Work Orders | hooks | Use Work Orders', () 
     const sendNotification = sinon.spy();
     const getUser = sinon
       .stub(yardiApi, 'getWorkOrdersRequest')
-      .returns(emptyCollectionResult);
+      .resolves(emptyCollectionResult);
     renderHook(() => useWorkOrders(sendNotification, 'test-property'));
 
     const actual = getUser.called;

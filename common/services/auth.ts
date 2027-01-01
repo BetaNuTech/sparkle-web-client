@@ -23,7 +23,16 @@ const CANCELLED_POPUP_CODES = [
 //
 // Without digging it back out the user sees "an internal error has occurred"
 // instead of the refusal the auth gate wrote for them.
-const BLOCKING_FUNCTION_MARKER = 'BLOCKING_FUNCTION_ERROR_RESPONSE';
+//
+// Since version 9 the SDK drops that code from the text and keeps only what
+// follows it, so the second marker is the one normally seen:
+//
+//   Firebase: HTTP Cloud Function returned an error: {"error":{...}}
+//   (auth/internal-error).
+const BLOCKING_FUNCTION_MARKERS = [
+  'BLOCKING_FUNCTION_ERROR_RESPONSE',
+  'HTTP Cloud Function returned an error'
+];
 
 // Shown when Firebase refuses to create an account for the Google identity.
 // Sparkle is invite-only, so this is the expected outcome for anyone an
@@ -40,8 +49,9 @@ export const readBlockingFunctionMessage = (
   err?: MaybeAuthError | null
 ): string => {
   const raw = `${(err && err.message) || ''}`;
-  const markerAt = raw.indexOf(BLOCKING_FUNCTION_MARKER);
-  if (markerAt === -1) return '';
+  const marker = BLOCKING_FUNCTION_MARKERS.find((text) => raw.includes(text));
+  if (!marker) return '';
+  const markerAt = raw.indexOf(marker);
 
   // Identity Platform nests the function's response inside the outer error as
   // escaped JSON, so the key arrives as \"message\" rather than "message".
@@ -161,7 +171,7 @@ const signInWithGoogle =
 const hasUserRecord = async (userId: string): Promise<boolean> => {
   // Loaded on demand. Firestore is a large chunk and the login page is the one
   // page in the app that otherwise never needs it.
-  await import('firebase/firestore');
+  await import('firebase/compat/firestore');
 
   try {
     const doc = await firebase

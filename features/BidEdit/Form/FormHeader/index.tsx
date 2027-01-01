@@ -37,18 +37,25 @@ const FormHeader: FunctionComponent<Props> = ({
   return (
     <div className={styles.bid__info__header__main}>
       <div className={styles.bid__info__header__breadcrumb}>
-        <Link href={propertyLink}>
-          <a
-            className={styles.bid__info__header__breadcrumb__text}
-          >{`${property.name}`}</a>
+        <Link
+          href={propertyLink}
+          className={styles.bid__info__header__breadcrumb__text}
+        >
+          {`${property.name}`}
         </Link>
         <span>&nbsp;&nbsp;/&nbsp;&nbsp;</span>
-        <Link href={jobLink}>
-          <a className={styles.bid__info__header__breadcrumb__text}>Jobs</a>
+        <Link
+          href={jobLink}
+          className={styles.bid__info__header__breadcrumb__text}
+        >
+          Jobs
         </Link>
         <span>&nbsp;&nbsp;/&nbsp;&nbsp;</span>
-        <Link href={bidLink}>
-          <a className={styles.bid__info__header__breadcrumb__text}>Bids</a>
+        <Link
+          href={bidLink}
+          className={styles.bid__info__header__breadcrumb__text}
+        >
+          Bids
         </Link>
         {!isNewBid && (
           <span className={styles.bid__info__header__breadcrumb}>
@@ -69,8 +76,8 @@ const FormHeader: FunctionComponent<Props> = ({
           {utilString.titleize(job.state)}
         </span>
         <span className={styles.form__parentDetail}>{otherBidsText}</span>
-        <Link href={jobEditLink}>
-          <a className={styles.form__parentLink}>Edit Job</a>
+        <Link href={jobEditLink} className={styles.form__parentLink}>
+          Edit Job
         </Link>
       </aside>
     </div>

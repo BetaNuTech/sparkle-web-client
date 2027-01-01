@@ -1,4 +1,4 @@
-import { renderHook } from '@testing-library/react-hooks';
+import { act, renderHook } from '@testing-library/react';
 import { shuffle } from '.../../../__tests__/helpers/array';
 import mockInspections from '../../../__mocks__/inspections';
 import deepClone from '../../../__tests__/helpers/deepClone';
@@ -35,17 +35,13 @@ describe('Unit | Features | Property Profile | Hooks | Use Inspection Sorting', 
         inspections[i].inspectorName = inspector;
       }
     });
-    let result;
-    renderHook(() => {
-      const { sortedInspections, onSortChange } = useInspectionSorting(
-        '',
-        [],
-        inspections
-      );
-
-      onSortChange('inspectorName');
-      result = sortedInspections;
+    const { result: hook } = renderHook(() =>
+      useInspectionSorting('', [], inspections)
+    );
+    act(() => {
+      hook.current.onSortChange('inspectorName');
     });
+    const result = hook.current.sortedInspections;
     const actual = result.map((item) => item.inspectorName).join(' | ');
     expect(actual).toEqual(expected);
   });

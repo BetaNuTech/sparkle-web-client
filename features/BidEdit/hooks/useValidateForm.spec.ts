@@ -1,7 +1,6 @@
 import sinon from 'sinon';
 
-import { act } from '@testing-library/react';
-import { renderHook } from '@testing-library/react-hooks';
+import { act, renderHook } from '@testing-library/react';
 import moment from 'moment';
 import formats from '../../../config/formats';
 import { openBid } from '../../../__mocks__/bids';
@@ -44,10 +43,10 @@ describe('Unit | Features | Bid Edit | Hooks | Use Validate Form', () => {
       .format(formats.browserDateDisplay);
 
     let formData = null;
+    const { result } = renderHook(() =>
+      useValidateForm(apiBid, openBid, false)
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useValidateForm(apiBid, openBid, false)
-      );
       formData = result.current.formData;
     });
     expect(formData.vendor).toEqual(openBid.vendor);
@@ -62,8 +61,6 @@ describe('Unit | Features | Bid Edit | Hooks | Use Validate Form', () => {
   test('should add error for blank vendor name', async () => {
     const expectedValue = '';
 
-    let formData = null;
-    let formState = null;
     const { result } = renderHook(() =>
       useValidateForm(apiBid, openBid, false)
     );
@@ -75,10 +72,8 @@ describe('Unit | Features | Bid Edit | Hooks | Use Validate Form', () => {
       await result.current.setValue('vendor', expectedValue, {
         shouldValidate: true
       });
-
-      formData = result.current.formData;
-      formState = result.current.formState;
     });
+    const { formData, formState } = result.current;
 
     const errorMsg = formState.errors?.vendor?.message || '';
     expect(formData.vendor).toEqual(expectedValue);

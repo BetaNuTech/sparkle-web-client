@@ -1,6 +1,5 @@
 import sinon from 'sinon';
-import { act } from '@testing-library/react';
-import { renderHook } from '@testing-library/react-hooks';
+import { act, renderHook } from '@testing-library/react';
 import useTrelloLists, { setCachedLists } from './useTrelloLists';
 import TrelloApi from '../../../common/services/api/trello';
 import errorReports from '../../../common/services/api/errorReports';
@@ -14,11 +13,11 @@ describe('Unit | Features | Property Edit | Hooks | Use Trello Lists', () => {
     const sendNotification = sinon.spy();
     const findAll = sinon.stub(TrelloApi, 'findAllBoardLists').resolves([]);
 
+    const { result: hook } = renderHook(() =>
+      useTrelloLists('', '', sendNotification)
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useTrelloLists('', '', sendNotification)
-      );
-      await result.current.findLists('board-1', true);
+      await hook.current.findLists('board-1', true);
     });
 
     const actual = findAll.called;
@@ -33,11 +32,11 @@ describe('Unit | Features | Property Edit | Hooks | Use Trello Lists', () => {
     sinon.stub(errorReports, 'send').callsFake(() => true);
     sinon.stub(TrelloApi, 'findAllBoardLists').rejects(Error('fail'));
 
+    const { result: hook } = renderHook(() =>
+      useTrelloLists('', '', sendNotification)
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useTrelloLists('', '', sendNotification)
-      );
-      await result.current.findLists('board-1', true);
+      await hook.current.findLists('board-1', true);
     });
 
     const result = sendNotification.firstCall || { args: [] };
@@ -55,11 +54,11 @@ describe('Unit | Features | Property Edit | Hooks | Use Trello Lists', () => {
       .callsFake(() => true);
     sinon.stub(TrelloApi, 'findAllBoardLists').rejects(Error('fail'));
 
+    const { result: hook } = renderHook(() =>
+      useTrelloLists('', '', sendNotification)
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useTrelloLists('', '', sendNotification)
-      );
-      await result.current.findLists('board-1', true);
+      await hook.current.findLists('board-1', true);
     });
 
     const actual = sendErrorReport.called;
@@ -73,11 +72,11 @@ describe('Unit | Features | Property Edit | Hooks | Use Trello Lists', () => {
     const findAll = sinon.stub(TrelloApi, 'findAllBoardLists').resolves([]);
     setCachedLists(boardId, [openList]);
 
+    const { result: hook } = renderHook(() =>
+      useTrelloLists('', '', sendNotification)
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useTrelloLists('', '', sendNotification)
-      );
-      await result.current.findLists(boardId, true);
+      await hook.current.findLists(boardId, true);
     });
 
     const actual = findAll.called;

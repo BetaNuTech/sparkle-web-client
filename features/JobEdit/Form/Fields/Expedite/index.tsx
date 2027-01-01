@@ -13,7 +13,7 @@ interface Props {
 }
 
 const Expedite = forwardRef<
-  HTMLInputElement,
+  HTMLTextAreaElement,
   Props & ReturnType<UseFormRegister<any>>
 >(
   (

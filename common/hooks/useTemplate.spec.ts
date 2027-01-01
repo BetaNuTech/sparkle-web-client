@@ -1,5 +1,5 @@
 import sinon from 'sinon';
-import { renderHook } from '@testing-library/react-hooks';
+import { renderHook } from '@testing-library/react';
 import useTemplate from './useTemplate';
 import templatesDb from '../services/firestore/templates';
 

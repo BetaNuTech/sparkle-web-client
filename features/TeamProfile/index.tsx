@@ -1,6 +1,6 @@
 import { FunctionComponent, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
-import { useFirestore } from 'reactfire';
+import { useFirestore } from '../../common/utils/firebaseHooks';
 import useDeleteProperty from '../../common/hooks/useDeleteProperty';
 import useNotifications from '../../common/hooks/useNotifications'; // eslint-disable-line
 import userModel from '../../common/models/user';

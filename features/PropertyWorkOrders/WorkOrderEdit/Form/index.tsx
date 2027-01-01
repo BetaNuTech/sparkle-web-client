@@ -5,6 +5,7 @@ import { WORK_ORDER_MAX_LENGTHS } from '../../../../common/models/yardi/workOrde
 import SwitchInput from '../../../../common/SwitchInput';
 import {
   getCategoryNames,
+  getEmployees,
   getReasons,
   getStatusNames,
   getSubCategories,
@@ -12,7 +13,7 @@ import {
 } from '../../utils/customValues';
 import { WorkOrderFieldErrors, todayIsoDate } from '../../utils/validate';
 import { findOption, toOptionValue, UnitOption } from '../../utils/unitOptions';
-import { WorkOrderFormValues } from '../formValues';
+import { AssigneeFormValue, WorkOrderFormValues } from '../formValues';
 import { QueuedAttachment } from '../../utils/pendingAttachments';
 import AttachmentQueue from '../AttachmentQueue';
 import styles from '../styles.module.scss';
@@ -36,6 +37,7 @@ interface Props {
   onQueueAdd?(files: File[]): void;
   onQueueRemove?(id: string): void;
   onQueueDescriptionChange?(id: string, description: string): void;
+  onAssigneesChange?(assignees: AssigneeFormValue[]): void;
 }
 
 // Select value that reveals the typed
@@ -121,7 +123,8 @@ const WorkOrderForm: FunctionComponent<Props> = ({
   canQueueAttachments,
   onQueueAdd,
   onQueueRemove,
-  onQueueDescriptionChange
+  onQueueDescriptionChange,
+  onAssigneesChange
 }) => {
   // Creating offers the current residents'
   // units; the user may still type one
@@ -209,6 +212,45 @@ const WorkOrderForm: FunctionComponent<Props> = ({
     values.resolution
   );
   const reasonRequired = isReasonRequired(customValues, values.status);
+
+  // Employees Yardi lets this property assign,
+  // plus any code already on the record that is
+  // no longer among them (staff get deactivated),
+  // so the current assignment always shows and
+  // can be cleared without blocking a save
+  const assignees = values.assignees || [];
+  const employees = getEmployees(customValues);
+  const sameCode = (a: string, b: string) =>
+    a.toLowerCase() === b.toLowerCase();
+  const assigneeOptions = [
+    ...employees,
+    ...assignees
+      .filter(
+        ({ code }) =>
+          !employees.some((employee) => sameCode(employee.code, code))
+      )
+      .map(({ code }) => ({ code, name: `${code} (no longer on staff)` }))
+  ];
+  const pickedAssignee = (code: string) =>
+    assignees.find((picked) => sameCode(picked.code, code));
+
+  const onAssigneeToggle = (code: string) => {
+    if (!onAssigneesChange) return;
+    onAssigneesChange(
+      pickedAssignee(code)
+        ? assignees.filter((picked) => !sameCode(picked.code, code))
+        : [...assignees, { code, hours: '' }]
+    );
+  };
+
+  const onAssigneeHoursChange = (code: string, hours: string) => {
+    if (!onAssigneesChange) return;
+    onAssigneesChange(
+      assignees.map((picked) =>
+        sameCode(picked.code, code) ? { ...picked, hours } : picked
+      )
+    );
+  };
 
   const textInput = (
     name: string,
@@ -387,6 +429,78 @@ const WorkOrderForm: FunctionComponent<Props> = ({
           {resolutions.length > 0 &&
             select('resolution', 'Resolution', resolutions)}
         </div>
+        {assigneeOptions.length > 0 && (
+          <Field
+            name="assignees"
+            label="Assigned to"
+            error={errors.assignees}
+            hint={
+              assignees.length
+                ? ''
+                : 'Nobody yet; tick the staff who should work this order'
+            }
+          >
+            <ul
+              className={styles.assignees}
+              data-testid="work-order-input-assignees"
+            >
+              {assigneeOptions.map((employee) => {
+                const picked = pickedAssignee(employee.code);
+                return (
+                  <li key={employee.code} className={styles.assignees__option}>
+                    <label className={styles.assignees__label}>
+                      <input
+                        type="checkbox"
+                        name="assignees"
+                        value={employee.code}
+                        checked={Boolean(picked)}
+                        disabled={isDisabled}
+                        onChange={() => onAssigneeToggle(employee.code)}
+                        data-testid="work-order-assignee"
+                      />
+                      <span>{employee.name}</span>
+                    </label>
+                    {picked && (
+                      <label className={styles.assignees__hours}>
+                        <input
+                          type="number"
+                          inputMode="decimal"
+                          min="0"
+                          max="9999"
+                          step="0.25"
+                          className={styles.field__input}
+                          value={picked.hours}
+                          placeholder="Hours"
+                          aria-label={`Labor hours for ${employee.name}`}
+                          disabled={isDisabled}
+                          onChange={(evt) =>
+                            onAssigneeHoursChange(
+                              employee.code,
+                              evt.target.value
+                            )
+                          }
+                          data-testid="work-order-assignee-hours"
+                        />
+                        <span>h</span>
+                      </label>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            {assignees.length > 0 && (
+              <button
+                type="button"
+                className={styles.field__link}
+                disabled={isDisabled}
+                onClick={() => onAssigneesChange && onAssigneesChange([])}
+                data-testid="work-order-assignees-clear"
+              >
+                Unassign everyone
+              </button>
+            )}
+          </Field>
+        )}
         <div className={styles.form__row}>
           {textInput('vendor', 'Vendor')}
           {textInput('dueDate', 'Due Date', {
@@ -437,7 +551,8 @@ WorkOrderForm.defaultProps = {
   canQueueAttachments: false,
   onQueueAdd: () => null,
   onQueueRemove: () => null,
-  onQueueDescriptionChange: () => null
+  onQueueDescriptionChange: () => null,
+  onAssigneesChange: () => null
 };
 
 export default WorkOrderForm;

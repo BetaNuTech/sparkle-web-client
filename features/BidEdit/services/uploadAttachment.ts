@@ -1,4 +1,4 @@
-import firebase from 'firebase/app';
+import firebase from 'firebase/compat/app';
 import moment from 'moment';
 import bidsApi from '../../../common/services/firestore/bids';
 import bidModel from '../../../common/models/bid';

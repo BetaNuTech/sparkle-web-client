@@ -1,6 +1,5 @@
 import sinon from 'sinon';
-import { act } from '@testing-library/react';
-import { renderHook } from '@testing-library/react-hooks';
+import { act, renderHook } from '@testing-library/react';
 import inspectionItemPhotosData from '../../../common/services/indexedDB/inspectionItemPhotosData';
 import { selectedCheckmarkItem } from '../../../__mocks__/inspections';
 import currentUser from '../../../common/utils/currentUser';

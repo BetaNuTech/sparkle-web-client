@@ -1,6 +1,5 @@
 import sinon from 'sinon';
-import { renderHook } from '@testing-library/react-hooks';
-import { act, waitFor } from '@testing-library/react';
+import { renderHook, act, waitFor } from '@testing-library/react';
 import moment from 'moment';
 import DeficientItem from '../../../common/models/deficientItem';
 import DeficientItemLocalUpdates from '../../../common/models/deficientItems/unpublishedUpdates';

@@ -1,5 +1,5 @@
 import { ChangeEvent, FunctionComponent, useState } from 'react';
-import { useFirestore } from 'reactfire';
+import { useFirestore } from '../../common/utils/firebaseHooks';
 import propertyModel from '../../common/models/property';
 import userModel from '../../common/models/user';
 import jobModel from '../../common/models/job';

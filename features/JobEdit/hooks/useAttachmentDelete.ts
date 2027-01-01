@@ -1,4 +1,4 @@
-import firebase from 'firebase/app';
+import firebase from 'firebase/compat/app';
 import { useState } from 'react';
 import errorReports from '../../../common/services/api/errorReports';
 import attachmentModel from '../../../common/models/attachment';
@@ -56,7 +56,6 @@ export default function useAttachmentDelete(
       errorReports.send(wrappedErr); // eslint-disable-line
       return setDeleteAtachmentLoading(false);
     }
-
 
     try {
       await jobDb.removeSOWAttachment(firestore, jobId, currentAttachment);

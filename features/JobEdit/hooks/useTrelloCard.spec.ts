@@ -1,6 +1,5 @@
 import sinon from 'sinon';
-import { act, waitFor } from '@testing-library/react';
-import { renderHook } from '@testing-library/react-hooks';
+import { act, waitFor, renderHook } from '@testing-library/react';
 
 import useTrelloCard from './useTrelloCard';
 
@@ -21,10 +20,10 @@ describe('Unit | Features | Job Edit | Hooks | Use Trello Card', () => {
       return true;
     });
 
+    const { result } = renderHook(() =>
+      useTrelloCard(STUBBED_NOTIFICATIONS, setValue, onSubmit)
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useTrelloCard(STUBBED_NOTIFICATIONS, setValue, onSubmit)
-      );
       result.current.openTrelloCardInputPrompt();
       await waitFor(() => promptCalled); // eslint-disable-line
     });
@@ -36,10 +35,10 @@ describe('Unit | Features | Job Edit | Hooks | Use Trello Card', () => {
     const setValue = sinon.spy();
     const onSubmit = sinon.stub();
 
+    const { result } = renderHook(() =>
+      useTrelloCard(STUBBED_NOTIFICATIONS, setValue, onSubmit)
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useTrelloCard(STUBBED_NOTIFICATIONS, setValue, onSubmit)
-      );
       result.current.confirmTrelloCardDelete();
     });
     expect(onSubmit.called).toBeTruthy();
@@ -49,12 +48,12 @@ describe('Unit | Features | Job Edit | Hooks | Use Trello Card', () => {
     const setValue = sinon.spy();
     const onSubmit = sinon.stub();
 
+    const { result } = renderHook(() =>
+      useTrelloCard(STUBBED_NOTIFICATIONS, setValue, onSubmit)
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useTrelloCard(STUBBED_NOTIFICATIONS, setValue, onSubmit)
-      );
       await result.current.openTrelloCardDeletePrompt();
-      expect(result.current.isDeleteTrelloCardPromptVisible).toBeTruthy();
     });
+    expect(result.current.isDeleteTrelloCardPromptVisible).toBeTruthy();
   });
 });

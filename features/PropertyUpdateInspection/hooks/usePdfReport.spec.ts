@@ -1,7 +1,6 @@
 import sinon from 'sinon';
 
-import { renderHook } from '@testing-library/react-hooks';
-import { act } from '@testing-library/react';
+import { renderHook, act } from '@testing-library/react';
 
 import { inspectionA } from '../../../__mocks__/inspections';
 import inspectionsApi from '../../../common/services/api/inspections';

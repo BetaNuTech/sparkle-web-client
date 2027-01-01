@@ -1,6 +1,5 @@
 import sinon from 'sinon';
-import { renderHook } from '@testing-library/react-hooks';
-import { act, waitFor } from '@testing-library/react';
+import { renderHook, act, waitFor } from '@testing-library/react';
 import deepClone from '../../../__tests__/helpers/deepClone';
 import useUpdateTemplate from './useUpdateTemplate';
 import inspectionTemplateModel from '../../../common/models/inspectionTemplate';
@@ -468,16 +467,16 @@ describe('Unit | Features | Property Update Inspection | Hooks | Use Update Temp
       .stub(inspectionsApi, 'updateInspectionTemplate')
       .resolves(true);
 
+    const { result } = renderHook(() =>
+      useUpdateTemplate(
+        PROPERTY_ID,
+        unpublishedSignatureEntry.inspection,
+        EMPTY_PREVIOUS_UPDATES,
+        CURRENT_TEMPLATE,
+        sendNotification
+      )
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useUpdateTemplate(
-          PROPERTY_ID,
-          unpublishedSignatureEntry.inspection,
-          EMPTY_PREVIOUS_UPDATES,
-          CURRENT_TEMPLATE,
-          sendNotification
-        )
-      );
       await result.current.publish(signatureUploadData, new Map());
     });
     await waitFor(() => createBase64UploadTask.called);
@@ -515,16 +514,16 @@ describe('Unit | Features | Property Update Inspection | Hooks | Use Update Temp
       .stub(inspectionsApi, 'updateInspectionTemplate')
       .resolves(true);
 
+    const { result } = renderHook(() =>
+      useUpdateTemplate(
+        PROPERTY_ID,
+        unpublishedPhotoDataEntry.inspection,
+        EMPTY_PREVIOUS_UPDATES,
+        CURRENT_TEMPLATE,
+        sendNotification
+      )
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useUpdateTemplate(
-          PROPERTY_ID,
-          unpublishedPhotoDataEntry.inspection,
-          EMPTY_PREVIOUS_UPDATES,
-          CURRENT_TEMPLATE,
-          sendNotification
-        )
-      );
       await result.current.publish(new Map(), photoUploadData);
     });
 
@@ -560,16 +559,16 @@ describe('Unit | Features | Property Update Inspection | Hooks | Use Update Temp
       ]
     });
 
+    const { result } = renderHook(() =>
+      useUpdateTemplate(
+        PROPERTY_ID,
+        INSPECTION_ID,
+        EMPTY_PREVIOUS_UPDATES,
+        CURRENT_TEMPLATE,
+        sendNotification
+      )
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useUpdateTemplate(
-          PROPERTY_ID,
-          INSPECTION_ID,
-          EMPTY_PREVIOUS_UPDATES,
-          CURRENT_TEMPLATE,
-          sendNotification
-        )
-      );
       await result.current.publish(new Map(), new Map());
     });
 
@@ -588,16 +587,16 @@ describe('Unit | Features | Property Update Inspection | Hooks | Use Update Temp
       .stub(inspectionsApi, 'updateInspectionTemplate')
       .resolves({ id: INSPECTION_ID });
 
+    const { result } = renderHook(() =>
+      useUpdateTemplate(
+        PROPERTY_ID,
+        INSPECTION_ID,
+        EMPTY_PREVIOUS_UPDATES,
+        CURRENT_TEMPLATE,
+        sendNotification
+      )
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useUpdateTemplate(
-          PROPERTY_ID,
-          INSPECTION_ID,
-          EMPTY_PREVIOUS_UPDATES,
-          CURRENT_TEMPLATE,
-          sendNotification
-        )
-      );
       await result.current.publish(new Map(), new Map());
     });
 

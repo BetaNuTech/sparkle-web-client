@@ -1,4 +1,4 @@
-import { renderHook, act } from '@testing-library/react-hooks';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import sinon from 'sinon';
 import yardiApi from '../../../common/services/api/yardi';
 import errorReports from '../../../common/services/api/errorReports';
@@ -20,7 +20,7 @@ describe('Unit | Features | Property Work Orders | Hooks | Use Attachment Queue 
       .stub(yardiApi, 'createWorkOrderAttachmentRequest')
       .resolves(yardiWorkOrderAttachmentImage);
     const onUploaded = sinon.spy();
-    const { result, waitFor } = renderHook(() =>
+    const { result } = renderHook(() =>
       useAttachmentQueueUpload(
         'property-1',
         '531790',
@@ -49,7 +49,7 @@ describe('Unit | Features | Property Work Orders | Hooks | Use Attachment Queue 
     const create = sinon.stub(yardiApi, 'createWorkOrderAttachmentRequest');
     create.onFirstCall().rejects(err);
     create.onSecondCall().resolves(yardiWorkOrderAttachmentImage);
-    const { result, waitFor } = renderHook(() =>
+    const { result } = renderHook(() =>
       useAttachmentQueueUpload(
         'property-1',
         '531790',
@@ -73,7 +73,7 @@ describe('Unit | Features | Property Work Orders | Hooks | Use Attachment Queue 
       .stub(yardiApi, 'createWorkOrderAttachmentRequest')
       .rejects(Error('boom'));
     const report = sinon.stub(errorReports, 'send').resolves();
-    const { result, waitFor } = renderHook(() =>
+    const { result } = renderHook(() =>
       useAttachmentQueueUpload(
         'property-1',
         '531790',

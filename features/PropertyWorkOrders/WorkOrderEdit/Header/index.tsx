@@ -68,13 +68,12 @@ const Header: FunctionComponent<Props> = ({
       {isEditing ? (
         <>
           {isCreating ? (
-            <Link href={listLink}>
-              <a
-                className={styles['action--secondary']}
-                data-testid="work-order-cancel-create"
-              >
-                Cancel
-              </a>
+            <Link
+              href={listLink}
+              className={styles['action--secondary']}
+              data-testid="work-order-cancel-create"
+            >
+              Cancel
             </Link>
           ) : (
             <button
@@ -133,11 +132,13 @@ const Header: FunctionComponent<Props> = ({
         isStaging={isStaging}
         title={title}
         left={(headStyle) => (
-          <Link href={listLink}>
-            <a className={headStyle.header__back} data-testid="work-order-back">
-              <ChevronIcon />
-              WOs
-            </a>
+          <Link
+            href={listLink}
+            className={headStyle.header__back}
+            data-testid="work-order-back"
+          >
+            <ChevronIcon />
+            WOs
           </Link>
         )}
         actions={(headStyle) =>
@@ -175,12 +176,15 @@ const Header: FunctionComponent<Props> = ({
       title={
         <>
           <div className={parentStyles.header__breadcrumbs}>
-            <Link href={`/properties/${property.id}`}>
-              <a className={parentStyles.header__link}>{property.name}</a>
+            <Link
+              href={`/properties/${property.id}`}
+              className={parentStyles.header__link}
+            >
+              {property.name}
             </Link>
             <span>&nbsp;&nbsp;/&nbsp;&nbsp;</span>
-            <Link href={listLink}>
-              <a className={parentStyles.header__link}>Work Orders</a>
+            <Link href={listLink} className={parentStyles.header__link}>
+              Work Orders
             </Link>
           </div>
           <div className={clsx(parentStyles.header__title)}>{title}</div>

@@ -1,5 +1,5 @@
 import sinon from 'sinon';
-import { renderHook } from '@testing-library/react-hooks';
+import { renderHook, waitFor } from '@testing-library/react';
 import { act } from 'react-dom/test-utils';
 import createDeficientItem from '../../../__tests__/helpers/createDeficientItem';
 
@@ -157,7 +157,7 @@ describe('Unit | features | Deficient Items | Hooks | useSelectionsAndSearch', (
     const expectedResultOne = 'one | two | four | four';
     const expectedResultTwo = 'one';
 
-    const { result, waitFor } = renderHook(() =>
+    const { result } = renderHook(() =>
       useSelectionsAndSearch(deficientItems, 'property-1', sendNotification)
     );
     await act(async () => {
@@ -168,7 +168,10 @@ describe('Unit | features | Deficient Items | Hooks | useSelectionsAndSearch', (
     // search has applied, instead of sleeping a fixed
     // duration that can flake on slow CI runners
     await waitFor(
-      () => result.current.deficientItemsByState.get('pending').length === 4,
+      () =>
+        expect(
+          result.current.deficientItemsByState.get('pending').length === 4
+        ).toBe(true),
       { timeout: 5000 }
     );
     const { deficientItemsByState } = result.current;

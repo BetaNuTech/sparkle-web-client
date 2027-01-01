@@ -1,7 +1,6 @@
 import sinon from 'sinon';
 import Router from 'next/router';
-import { act } from '@testing-library/react';
-import { renderHook } from '@testing-library/react-hooks';
+import { act, renderHook } from '@testing-library/react';
 import errorReports from '../../../common/services/api/errorReports';
 import ErrorServerInternal from '../../../common/models/errors/serverInternal';
 import ErrorForbidden from '../../../common/models/errors/forbidden';
@@ -38,11 +37,11 @@ describe('Unit | Features | Bid Edit | Hooks | Use Bid Form', () => {
         })
     });
 
+    const { result: hook } = renderHook(() =>
+      useBidForm(openBid, STUBBED_NOTIFICATIONS)
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useBidForm(openBid, STUBBED_NOTIFICATIONS)
-      );
-      await result.current.postBidCreate('property-1', 'job-1', {} as bidModel);
+      await hook.current.postBidCreate('property-1', 'job-1', {} as bidModel);
     });
 
     const actual = createBid.called;
@@ -67,11 +66,11 @@ describe('Unit | Features | Bid Edit | Hooks | Use Bid Form', () => {
         })
     });
 
+    const { result: hook } = renderHook(() =>
+      useBidForm(openBid, STUBBED_NOTIFICATIONS)
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useBidForm(openBid, STUBBED_NOTIFICATIONS)
-      );
-      await result.current.putBidUpdate(
+      await hook.current.putBidUpdate(
         'property-1',
         'job-1',
         'bid-1',
@@ -93,11 +92,11 @@ describe('Unit | Features | Bid Edit | Hooks | Use Bid Form', () => {
       .stub(bidsApi, 'updateBid')
       .rejects(new ErrorForbidden('user lacks permission'));
 
+    const { result: hook } = renderHook(() =>
+      useBidForm(openBid, sendNotification)
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useBidForm(openBid, sendNotification)
-      );
-      await result.current.putBidUpdate(
+      await hook.current.putBidUpdate(
         'property-1',
         'job-1',
         'bid-1',
@@ -126,11 +125,11 @@ describe('Unit | Features | Bid Edit | Hooks | Use Bid Form', () => {
         })
     });
 
+    const { result: hook } = renderHook(() =>
+      useBidForm(openBid, sendNotification)
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useBidForm(openBid, sendNotification)
-      );
-      await result.current.putBidUpdate(
+      await hook.current.putBidUpdate(
         'property-1',
         'job-1',
         'bid-1',
@@ -151,11 +150,11 @@ describe('Unit | Features | Bid Edit | Hooks | Use Bid Form', () => {
     // Stub update response
     sinon.stub(bidsApi, 'updateBid').rejects(new ErrorServerInternal());
 
+    const { result: hook } = renderHook(() =>
+      useBidForm(openBid, sendNotification)
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useBidForm(openBid, sendNotification)
-      );
-      await result.current.putBidUpdate(
+      await hook.current.putBidUpdate(
         'property-1',
         'job-1',
         'bid-1',
@@ -178,11 +177,11 @@ describe('Unit | Features | Bid Edit | Hooks | Use Bid Form', () => {
     // Stub update response
     sinon.stub(bidsApi, 'updateBid').rejects(new ErrorServerInternal());
 
+    const { result: hook } = renderHook(() =>
+      useBidForm(openBid, sendNotification)
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useBidForm(openBid, sendNotification)
-      );
-      await result.current.putBidUpdate(
+      await hook.current.putBidUpdate(
         'property-1',
         'job-1',
         'bid-1',
@@ -202,11 +201,11 @@ describe('Unit | Features | Bid Edit | Hooks | Use Bid Form', () => {
     // Stub update response
     const spyFunc = sinon.spy(bidsApi, 'createNewBid');
 
+    const { result: hook } = renderHook(() =>
+      useBidForm(openBid, sendNotification)
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useBidForm(openBid, sendNotification)
-      );
-      await result.current.onPublish(
+      await hook.current.onPublish(
         {} as bidModel,
         'property-1',
         'job-1',
@@ -228,11 +227,11 @@ describe('Unit | Features | Bid Edit | Hooks | Use Bid Form', () => {
     // Stub update response
     const spyFunc = sinon.spy(bidsApi, 'updateBid');
 
+    const { result: hook } = renderHook(() =>
+      useBidForm(openBid, sendNotification)
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useBidForm(openBid, sendNotification)
-      );
-      await result.current.onPublish(
+      await hook.current.onPublish(
         {} as bidModel,
         'property-1',
         'job-1',

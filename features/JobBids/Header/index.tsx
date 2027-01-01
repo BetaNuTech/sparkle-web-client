@@ -166,14 +166,12 @@ const Header: FunctionComponent<BidsHeaderModel> = ({
         title={
           <>
             <div className={styles.header__breadcrumb}>
-              <Link href={propertyLink}>
-                <a
-                  className={styles.header__propertyName}
-                >{`${property.name}`}</a>
+              <Link href={propertyLink} className={styles.header__propertyName}>
+                {`${property.name}`}
               </Link>
               <span>&nbsp;&nbsp;/&nbsp;&nbsp;</span>
-              <Link href={jobListLink}>
-                <a className={styles.header__propertyName}>Jobs</a>
+              <Link href={jobListLink} className={styles.header__propertyName}>
+                Jobs
               </Link>
               <span className={styles.header__breadcrumb}>
                 &nbsp;&nbsp;/&nbsp;&nbsp;Bids
@@ -191,32 +189,28 @@ const Header: FunctionComponent<BidsHeaderModel> = ({
         right={
           <div className={desktopHeaderStyles.header__controls}>
             {job.state === 'open' ? (
-              <Link href={jobEditLink}>
-                <a data-testid="job-bid-create-msg">
-                  Approve Job to Create Bids
-                </a>
+              <Link href={jobEditLink} data-testid="job-bid-create-msg">
+                Approve Job to Create Bids
               </Link>
             ) : (
               <>
-                <Link href={jobEditLink}>
-                  <a className={clsx(styles['header__controls--link'])}>
-                    View Job
-                  </a>
+                <Link
+                  href={jobEditLink}
+                  className={clsx(styles['header__controls--link'])}
+                >
+                  View Job
                 </Link>
                 <div>
                   <div className={styles.header__item}>
                     <Link
                       href={`/properties/${property.id}/jobs/${job.id}/bids/new`}
+                      className={clsx(styles.header__item__createButton)}
+                      data-testid="job-bid-create"
                     >
-                      <a
-                        className={clsx(styles.header__item__createButton)}
-                        data-testid="job-bid-create"
-                      >
-                        Create New Bid
-                        <span className="iconAddButton">
-                          <AddIcon />
-                        </span>
-                      </a>
+                      Create New Bid
+                      <span className="iconAddButton">
+                        <AddIcon />
+                      </span>
                     </Link>
                   </div>
                   {bidsRequired > 0 ? (
@@ -252,7 +246,10 @@ const Header: FunctionComponent<BidsHeaderModel> = ({
       />
       <div className={styles.header__overview}>
         {approvedCompletedBid && (
-          <div className={styles.header__overview__bid} data-testid="bid-approved-completed">
+          <div
+            className={styles.header__overview__bid}
+            data-testid="bid-approved-completed"
+          >
             <header className={styles.header__overview__bid__header}>
               <aside className={styles['header__overview__bid__header--left']}>
                 <label
@@ -298,7 +295,7 @@ const Header: FunctionComponent<BidsHeaderModel> = ({
               <Link
                 href={`/properties/${property.id}/jobs/${job.id}/bids/${approvedCompletedBid.id}`}
               >
-                <a>View Bid</a>
+                View Bid
               </Link>
             </header>
             <div

@@ -53,10 +53,8 @@ const getMobileExtra: FunctionComponent<Props> = ({
               )}
               {canUserAccessJob && (
                 <li>
-                  <Link href={jobLink}>
-                    <a data-testid="property-profile-view-jobs">
-                      Jobs <ChevronIcon />
-                    </a>
+                  <Link href={jobLink} data-testid="property-profile-view-jobs">
+                    Jobs <ChevronIcon />
                   </Link>
                 </li>
               )}

@@ -1,7 +1,6 @@
 import sinon from 'sinon';
 import Router from 'next/router';
-import { act, waitFor } from '@testing-library/react';
-import { renderHook } from '@testing-library/react-hooks';
+import { act, waitFor, renderHook } from '@testing-library/react';
 import useWorkOrder from './useWorkOrder';
 import yardiApi from '../../../common/services/api/yardi';
 import errorReports from '../../../common/services/api/errorReports';

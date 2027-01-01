@@ -61,10 +61,11 @@ const MobileLayout: FunctionComponent<Props> = ({
       >
         <FolderIcon />
       </button>
-      <Link href={`/properties/${propertyId}/jobs/edit/new`}>
-        <a className={clsx(headStyle.header__button)}>
-          <AddIcon />
-        </a>
+      <Link
+        href={`/properties/${propertyId}/jobs/edit/new`}
+        className={clsx(headStyle.header__button)}
+      >
+        <AddIcon />
       </Link>
     </>
   );

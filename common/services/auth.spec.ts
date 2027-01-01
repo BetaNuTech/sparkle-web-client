@@ -39,6 +39,18 @@ describe('Unit | Common | Services | Auth', () => {
       expect(readBlockingFunctionMessage(err)).toEqual(REFUSAL);
     });
 
+    test('extracts the refusal when the SDK has removed the error code from the text', () => {
+      const err = {
+        code: 'auth/internal-error',
+        message:
+          'Firebase: HTTP Cloud Function returned an error: ' +
+          `{"error":{"message":"${REFUSAL}","status":"PERMISSION_DENIED"}} ` +
+          '(auth/internal-error).'
+      };
+
+      expect(readBlockingFunctionMessage(err)).toEqual(REFUSAL);
+    });
+
     test('returns an empty string for errors that are not blocking function refusals', () => {
       const cases = [
         { code: 'auth/popup-blocked', message: 'Firebase: popup blocked.' },
@@ -49,7 +61,7 @@ describe('Unit | Common | Services | Auth', () => {
         null
       ];
 
-      cases.forEach(err => {
+      cases.forEach((err) => {
         expect(readBlockingFunctionMessage(err)).toEqual('');
       });
     });

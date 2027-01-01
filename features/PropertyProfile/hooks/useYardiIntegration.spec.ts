@@ -1,5 +1,5 @@
 import sinon from 'sinon';
-import { renderHook } from '@testing-library/react-hooks';
+import { renderHook } from '@testing-library/react';
 import useYardiIntegration from './useYardiIntegration';
 import integrationsDb from '../../../common/services/firestore/integrations';
 

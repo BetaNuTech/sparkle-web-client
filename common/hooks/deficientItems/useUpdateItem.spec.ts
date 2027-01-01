@@ -1,6 +1,5 @@
 import sinon from 'sinon';
-import { renderHook } from '@testing-library/react-hooks';
-import { act, waitFor } from '@testing-library/react';
+import { renderHook, act, waitFor } from '@testing-library/react';
 import moment from 'moment';
 import createDeficientItem from '../../../__tests__/helpers/createDeficientItem';
 import deficientItemsApi from '../../services/api/deficientItems';
@@ -285,17 +284,17 @@ describe('Unit | Features | Deficient Item Edit | Hooks | Use Update Item', () =
       currentDueDate: moment().unix()
     } as DeficientItemLocalUpdates;
 
+    const { result } = renderHook(() =>
+      useUpdateItem(
+        'deficiency-1',
+        'property-1',
+        sendNotification,
+        deficientItemUpdates,
+        deficientItem,
+        admin
+      )
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useUpdateItem(
-          'deficiency-1',
-          'property-1',
-          sendNotification,
-          deficientItemUpdates,
-          deficientItem,
-          admin
-        )
-      );
       await result.current.publish();
       // wait 300 ms for state transition
       await new Promise((resolve) => setTimeout(resolve, 300));
@@ -320,17 +319,17 @@ describe('Unit | Features | Deficient Item Edit | Hooks | Use Update Item', () =
       currentDueDate: moment().unix()
     } as DeficientItemLocalUpdates;
 
+    const { result } = renderHook(() =>
+      useUpdateItem(
+        'deficiency-1',
+        'property-1',
+        sendNotification,
+        deficientItemUpdates,
+        deficientItem,
+        admin
+      )
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useUpdateItem(
-          'deficiency-1',
-          'property-1',
-          sendNotification,
-          deficientItemUpdates,
-          deficientItem,
-          admin
-        )
-      );
       await result.current.publish();
       // wait 300 ms for state transition
       await new Promise((resolve) => setTimeout(resolve, 300));
@@ -360,17 +359,17 @@ describe('Unit | Features | Deficient Item Edit | Hooks | Use Update Item', () =
       .stub(deficientItemsApi, 'update')
       .resolves(true);
 
+    const { result } = renderHook(() =>
+      useUpdateItem(
+        'deficiency-1',
+        'property-1',
+        sendNotification,
+        updates,
+        deficientItem,
+        admin
+      )
+    );
     await act(async () => {
-      const { result } = renderHook(() =>
-        useUpdateItem(
-          'deficiency-1',
-          'property-1',
-          sendNotification,
-          updates,
-          deficientItem,
-          admin
-        )
-      );
       await result.current.publish(photoUploadData);
       // wait 300 ms for state transition
       await new Promise((resolve) => setTimeout(resolve, 300));

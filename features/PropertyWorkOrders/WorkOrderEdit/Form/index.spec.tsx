@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import sinon from 'sinon';
 import customValues from '../../../../__mocks__/yardi/customValues';
@@ -354,5 +354,89 @@ describe('Unit | Features | Property Work Orders | Work Order Edit | Form | Unit
 
     rerender(<Form {...baseProps} />);
     expect(screen.queryByTestId('work-order-attachment-queue')).toBeNull();
+  });
+
+  it('should offer the property employees as assignees and hand the list back', () => {
+    const onAssigneesChange = sinon.spy();
+    const { rerender } = render(
+      <Form {...baseProps} onAssigneesChange={onAssigneesChange} />
+    );
+    const boxes = screen.getAllByTestId(
+      'work-order-assignee'
+    ) as HTMLInputElement[];
+    expect(boxes.map((b) => b.value)).toEqual([
+      'y1001249',
+      'y1001290',
+      'y1001339'
+    ]);
+    expect(screen.queryByTestId('work-order-assignees-clear')).toBeNull();
+
+    userEvent.click(boxes[1]);
+    expect(onAssigneesChange.firstCall.args).toEqual([
+      [{ code: 'y1001290', hours: '' }]
+    ]);
+
+    rerender(
+      <Form
+        {...baseProps}
+        values={{
+          ...EMPTY_FORM_VALUES,
+          assignees: [
+            { code: 'y1001290', hours: '' },
+            { code: 'y9999', hours: '' }
+          ]
+        }}
+        onAssigneesChange={onAssigneesChange}
+      />
+    );
+    const labels = Array.from(
+      screen.getByTestId('work-order-input-assignees').querySelectorAll('label')
+    ).map((l) => l.textContent);
+    expect(labels).toContain('y9999 (no longer on staff)');
+    const checked = (
+      screen.getAllByTestId('work-order-assignee') as HTMLInputElement[]
+    )
+      .filter((b) => b.checked)
+      .map((b) => b.value);
+    expect(checked).toEqual(['y1001290', 'y9999']);
+
+    userEvent.click(screen.getAllByTestId('work-order-assignee')[1]);
+    expect(onAssigneesChange.secondCall.args).toEqual([
+      [{ code: 'y9999', hours: '' }]
+    ]);
+    userEvent.click(screen.getByTestId('work-order-assignees-clear'));
+    expect(onAssigneesChange.thirdCall.args).toEqual([[]]);
+  });
+
+  it('should hide the assignee picker when the property has no employees and nothing is assigned', () => {
+    render(
+      <Form {...baseProps} customValues={{ ...customValues, employees: [] }} />
+    );
+    expect(screen.queryByTestId('work-order-input-assignees')).toBeNull();
+  });
+
+  it('should offer labor hours beside each ticked employee', () => {
+    const onAssigneesChange = sinon.spy();
+    render(
+      <Form
+        {...baseProps}
+        values={{
+          ...EMPTY_FORM_VALUES,
+          assignees: [{ code: 'y1001249', hours: '2.25' }]
+        }}
+        onAssigneesChange={onAssigneesChange}
+      />
+    );
+    const hours = screen.getAllByTestId(
+      'work-order-assignee-hours'
+    ) as HTMLInputElement[];
+    expect(hours).toHaveLength(1);
+    expect(hours[0].value).toEqual('2.25');
+    expect(hours[0].getAttribute('step')).toEqual('0.25');
+
+    fireEvent.change(hours[0], { target: { value: '3' } });
+    expect(onAssigneesChange.firstCall.args).toEqual([
+      [{ code: 'y1001249', hours: '3' }]
+    ]);
   });
 });

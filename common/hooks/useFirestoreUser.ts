@@ -1,4 +1,4 @@
-import firebase from 'firebase/app';
+import firebase from 'firebase/compat/app';
 import userApi, { UserDocumentResult } from '../services/firestore/users';
 
 // User lookup Firestore document by their ID

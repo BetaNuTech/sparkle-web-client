@@ -1,5 +1,5 @@
 import sinon from 'sinon';
-import { renderHook } from '@testing-library/react-hooks';
+import { renderHook } from '@testing-library/react';
 import useQueryUsers from './useQueryUsers';
 import usersDb from '../services/firestore/users';
 

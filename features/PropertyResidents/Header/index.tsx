@@ -61,11 +61,12 @@ const Header: FunctionComponent<Props> = ({
   // Mobile Header actions buttons
   const mobileHeaderLeft = (headStyle) => (
     <>
-      <Link href={`/properties/${property.id}`}>
-        <a className={headStyle.header__back}>
-          <ChevronIcon />
-          Property
-        </a>
+      <Link
+        href={`/properties/${property.id}`}
+        className={headStyle.header__back}
+      >
+        <ChevronIcon />
+        Property
       </Link>
     </>
   );
@@ -90,8 +91,11 @@ const Header: FunctionComponent<Props> = ({
   const BreadCrumbs = () => (
     <>
       <div className={styles.header__breadcrumbs}>
-        <Link href={`/properties/${property.id}`}>
-          <a className={styles.header__link}>{property.name}</a>
+        <Link
+          href={`/properties/${property.id}`}
+          className={styles.header__link}
+        >
+          {property.name}
         </Link>
       </div>
       <div className={styles.header__title}>Residents</div>

@@ -175,16 +175,15 @@ const Header: FunctionComponent<JobsHeaderModel> = ({
   const propertyLink = `/properties/${property.id}/`;
   const RightSide = () => (
     <div className={styles.header__item}>
-      <Link href={`/properties/${property.id}/jobs/edit/new`}>
-        <a
-          className={clsx(styles.header__item__createButton)}
-          data-testid="property-jobs-create"
-        >
-          Create New Job
-          <span className="iconAddButton">
-            <AddIcon />
-          </span>
-        </a>
+      <Link
+        href={`/properties/${property.id}/jobs/edit/new`}
+        className={clsx(styles.header__item__createButton)}
+        data-testid="property-jobs-create"
+      >
+        Create New Job
+        <span className="iconAddButton">
+          <AddIcon />
+        </span>
       </Link>
     </div>
   );
@@ -194,8 +193,8 @@ const Header: FunctionComponent<JobsHeaderModel> = ({
       isColumnTitle
       title={
         <>
-          <Link href={propertyLink}>
-            <a className={styles.header__propertyName}>{`${property.name}`}</a>
+          <Link href={propertyLink} className={styles.header__propertyName}>
+            {`${property.name}`}
           </Link>
           <div>Jobs</div>
         </>

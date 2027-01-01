@@ -1,4 +1,4 @@
-import firebase from 'firebase/app';
+import firebase from 'firebase/compat/app';
 import { ChangeEventHandler, useState } from 'react';
 import moment from 'moment';
 import useStorage, { StorageResult } from '../../../common/hooks/useStorage';

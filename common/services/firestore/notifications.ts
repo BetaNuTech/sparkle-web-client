@@ -1,4 +1,4 @@
-import firebase from 'firebase/app';
+import firebase from 'firebase/compat/app';
 import Handlebars from 'handlebars';
 import errorReports from '../api/errorReports';
 import currentUser from '../../utils/currentUser';

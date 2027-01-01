@@ -63,13 +63,12 @@ describe('Integration | features | Templates', () => {
     };
     render(<Templates {...props} />);
 
-    await act(async () => {
-      const copyAction = screen.queryAllByTestId(
-        'template-item-dropdown-copy-action'
-      );
-      fireEvent.click(copyAction[0]);
-      await waitFor(() => create.called);
-    });
+    const copyAction = screen.queryAllByTestId(
+      'template-item-dropdown-copy-action'
+    );
+    fireEvent.click(copyAction[0]);
+    await waitFor(() => create.called);
+
     const actual = create.getCall(0).args[0];
     expect(create.called).toBeTruthy();
     expect(actual).toEqual(expected);
@@ -90,17 +89,15 @@ describe('Integration | features | Templates', () => {
     };
     render(<Templates {...props} />);
 
-    await act(async () => {
-      const deleteAction = screen.queryAllByTestId(
-        'template-item-dropdown-delete-action'
-      );
-      fireEvent.click(deleteAction[0]);
-      const deletePrompt = screen.queryByTestId('template-delete-prompt');
-      await waitFor(() => deletePrompt);
-      const confirmButton = screen.queryByTestId('btn-confirm-delete-template');
-      fireEvent.click(confirmButton);
-      await waitFor(() => deleteRequest.called);
-    });
+    const deleteAction = screen.queryAllByTestId(
+      'template-item-dropdown-delete-action'
+    );
+    fireEvent.click(deleteAction[0]);
+    const deletePrompt = screen.queryByTestId('template-delete-prompt');
+    await waitFor(() => deletePrompt);
+    const confirmButton = screen.queryByTestId('btn-confirm-delete-template');
+    fireEvent.click(confirmButton);
+    await waitFor(() => deleteRequest.called);
 
     const actual = deleteRequest.getCall(0).args[0];
     expect(deleteRequest.called).toBeTruthy();

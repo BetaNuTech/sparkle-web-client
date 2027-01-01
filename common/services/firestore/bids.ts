@@ -1,5 +1,8 @@
-import firebase from 'firebase/app';
-import { useFirestoreCollectionData, useFirestoreDocData } from 'reactfire';
+import firebase from 'firebase/compat/app';
+import {
+  useFirestoreCollectionData,
+  useFirestoreDocData
+} from '../../utils/firebaseHooks';
 import fbCollections from '../../../config/collections';
 import bidModel from '../../models/bid';
 import attachmentModel from '../../models/attachment';

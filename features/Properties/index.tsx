@@ -1,6 +1,6 @@
 import { FunctionComponent, useState, useEffect } from 'react';
 import { useMediaQuery } from 'react-responsive';
-import { useFirestore } from 'reactfire';
+import { useFirestore } from '../../common/utils/firebaseHooks';
 import calculateTeamValues from './utils/calculateTeamValues';
 import useDeleteProperty from '../../common/hooks/useDeleteProperty';
 import useDeleteTeam from './hooks/useDeleteTeam';

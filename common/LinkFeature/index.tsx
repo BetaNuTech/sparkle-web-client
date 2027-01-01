@@ -18,8 +18,8 @@ const LinkFeature: FunctionComponent<Props> = ({
 }) => {
   if (featureEnabled) {
     return (
-      <Link href={href}>
-        <a {...{ ...props }}>{children}</a>
+      <Link href={href} {...{ ...props }}>
+        {children}
       </Link>
     );
   }

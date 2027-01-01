@@ -14,7 +14,7 @@ interface Result {
 
 export default function useSteps(): Result {
   const router = useRouter();
-  const { step } = router?.query;
+  const { step } = router.query;
 
   // get current step and if there is not step
   // set it default to general step

@@ -27,6 +27,7 @@
   "plugins": ["react", "prettier", "react-hooks"],
   "ignorePatterns": [
     "node_modules/*",
+    "next-env.d.ts",
     ".next/*",
     "dist/",
     ".out/*",
@@ -95,7 +96,11 @@
       ],
       "rules": {
         "react/jsx-filename-extension": [2, { "extensions": [".ts", ".tsx"] }],
-        "@typescript-eslint/no-explicit-any": "off"
+        "@typescript-eslint/no-explicit-any": "off",
+        "@typescript-eslint/no-unused-vars": [
+          "error",
+          { "caughtErrors": "none" }
+        ]
       }
     }
   ]

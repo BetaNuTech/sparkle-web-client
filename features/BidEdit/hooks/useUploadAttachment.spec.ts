@@ -1,6 +1,5 @@
 import sinon from 'sinon';
-import { renderHook } from '@testing-library/react-hooks';
-import { act, waitFor } from '@testing-library/react';
+import { renderHook, act, waitFor } from '@testing-library/react';
 import errorReports from '../../../common/services/api/errorReports';
 import { openBid } from '../../../__mocks__/bids';
 import storageApi from '../../../common/services/storage';

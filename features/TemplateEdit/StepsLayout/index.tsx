@@ -13,7 +13,7 @@ import EditSteps from './EditSteps';
 import styles from './styles.module.scss';
 
 // Import Swiper styles
-import 'swiper/swiper.min.css';
+import 'swiper/css';
 
 interface Props {
   currentStepIndex: number;

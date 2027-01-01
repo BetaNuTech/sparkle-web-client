@@ -98,7 +98,9 @@ const Item = forwardRef<HTMLDivElement, Props>(
                 onInput={(evt) => onUpdateTitle(evt.currentTarget.innerText)}
                 onFocus={() => setIsEditing(true)}
                 onBlur={() => setIsEditing(false)}
-                ref={(element) => inputRef?.current?.push(element)}
+                ref={(element) => {
+                  inputRef?.current?.push(element);
+                }}
               >
                 {title.current}
               </p>

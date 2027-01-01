@@ -1,5 +1,5 @@
-import firebase from 'firebase/app';
-import { useFirestoreDocDataOnce } from 'reactfire';
+import firebase from 'firebase/compat/app';
+import { useFirestoreDocDataOnce } from '../../utils/firebaseHooks';
 import fbCollections from '../../../config/collections';
 import propertyTrelloIntegrationModel from '../../models/propertyTrelloIntegration';
 
