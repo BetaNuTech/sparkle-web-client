@@ -111,23 +111,25 @@ export const MainLayout: FunctionComponent<Props> = ({
   }, []);
 
   return (
-    <div
-      className={
-        isNavOpen
-          ? clsx(styles.wrapper, styles['wrapper--open'])
-          : styles.wrapper
-      }
-    >
-      <SlideNav
-        isOnline={isOnline}
-        isStaging={isStaging}
-        toggleNavOpen={toggleNavOpen}
-        appVersion={APP_VERSION}
-        user={user}
-      />
-      <main className={styles.mainSide} ref={containerRef}>
-        {childrenWithProps}
-      </main>
+    <div className={styles.frame}>
+      <div
+        className={
+          isNavOpen
+            ? clsx(styles.wrapper, styles['wrapper--open'])
+            : styles.wrapper
+        }
+      >
+        <SlideNav
+          isOnline={isOnline}
+          isStaging={isStaging}
+          toggleNavOpen={toggleNavOpen}
+          appVersion={APP_VERSION}
+          user={user}
+        />
+        <main className={styles.mainSide} ref={containerRef}>
+          {childrenWithProps}
+        </main>
+      </div>
     </div>
   );
 };

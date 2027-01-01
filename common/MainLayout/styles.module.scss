@@ -1,5 +1,16 @@
 @import '../../styles/index.scss';
 
+// Hides the part of the wrapper that is off screen.
+// The wrapper is wider than the window by the width of the
+// slide nav. With "overflow: hidden" alone, keyboard focus and
+// scripts can still scroll to that extra width, which leaves
+// the whole page shifted sideways. "clip" can't be scrolled.
+.frame {
+	height: 100%;
+	overflow: hidden; // fallback for Safari 15 and older
+	overflow: clip;
+}
+
 .wrapper {
 	display: flex;
 	height: 100%;
