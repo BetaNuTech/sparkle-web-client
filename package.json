@@ -89,6 +89,7 @@
   },
   "resolutions": {
     "@grpc/grpc-js": "^1.14.7",
+    "css-select": "^7.0.0",
     "postcss": "^8.5.23"
   }
 }
